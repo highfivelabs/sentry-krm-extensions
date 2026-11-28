@@ -43,6 +43,7 @@ kinds:
   serverFields:
     dateCreated: '2000-01-01T00:00:00Z'
     environments: []
+    id: example-id
     isMuted: true
     isUpserting: true
   readiness: live
