@@ -15,6 +15,10 @@ import (
 var Vendor = &rest.Vendor{
 	Name:           "sentry",
 	DefaultBaseURL: "https://us.sentry.io/api/0",
+	// AllowedHosts: under the "public" endpoint policy (--endpoints),
+	// only these. sentry.io and its regions' hosts (us.sentry.io, de.sentry.io). A
+	// self-hosted Sentry is reached under the "any" endpoint policy.
+	AllowedHosts:   []string{"sentry.io", "*.sentry.io"},
 	CredentialKeys: []string{"token"},
 	Authorize:      func(r *http.Request, c map[string]string) { r.Header.Set("Authorization", "Bearer "+c["token"]) },
 }
