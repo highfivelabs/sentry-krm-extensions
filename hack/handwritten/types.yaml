@@ -244,7 +244,6 @@ kinds:
       type: string
     installation:
       type: string
-      description: Integration installation ID.
 
 - kind: OrganizationCodeMapping
   group: organization.sentry.hfl.dev
@@ -288,16 +287,12 @@ kinds:
       type: string
     integrationId:
       type: string
-      description: Sentry integration ID.
     repositoryId:
       type: string
-      description: Sentry organization repository ID.
     projectId:
       type: string
-      description: Sentry project ID.
     defaultBranch:
       type: string
-      description: Default branch of the repository.
     stackRoot:
       type: string
     sourceRoot:
@@ -363,15 +358,12 @@ kinds:
       type: string
     username:
       type: string
-      description: HTTP basic auth username.
     password:
       type: string
-      description: HTTP basic auth password.
     bucket:
       type: string
     region:
       type: string
-      description: AWS region (for s3).
     accessKey:
       type: string
     secretKey:
@@ -382,7 +374,6 @@ kinds:
       type: string
     layout:
       type: object
-      description: Directory layout configuration.
       x-kubernetes-preserve-unknown-fields: true
 
 - kind: TeamMember

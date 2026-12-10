@@ -52,65 +52,26 @@ spec:
                 type: string
                 description: Fills {organization_id_or_slug} in /organizations/{organization_id_or_slug}/dashboards/{dashboard_id}/.
               title:
-                description: The user defined title for this dashboard.
                 type: string
               id:
-                description: A dashboard's unique id.
                 type: string
               widgets:
-                description: A json list of widgets saved in this dashboard.
                 type: array
                 items:
-                  description: 'Allows parameters to be defined in snake case, but passed as camel case.
-
-
-                    Errors are output in camel case.'
                   type: object
                   properties:
                     id:
-                      description: ID of an existing widget. Omit it to create a new widget.
                       type: string
                     title:
-                      description: Title of the widget.
                       type: string
                     description:
-                      description: Description of the widget.
                       nullable: true
                       type: string
                     thresholds:
-                      description: Thresholds that color the widget's values.
                       nullable: true
                       type: object
                       x-kubernetes-preserve-unknown-fields: true
                     display_type:
-                      description: 'How the widget is displayed, such as line, area, bar, table or big_number.
-
-
-                        * `line`
-
-                        * `area`
-
-                        * `bar`
-
-                        * `table`
-
-                        * `big_number`
-
-                        * `details`
-
-                        * `categorical_bar`
-
-                        * `wheel`
-
-                        * `rage_and_dead_clicks`
-
-                        * `server_tree`
-
-                        * `text`
-
-                        * `agents_traces_table`
-
-                        * `heatmap`'
                       type: string
                       enum:
                       - line
@@ -127,16 +88,10 @@ spec:
                       - agents_traces_table
                       - heatmap
                     interval:
-                      description: Time interval for the widget's series, such as 5m.
                       type: string
                     queries:
-                      description: Queries that provide the widget's data.
                       type: array
                       items:
-                        description: 'Allows parameters to be defined in snake case, but passed as camel case.
-
-
-                          Errors are output in camel case.'
                         type: object
                         properties:
                           id:
@@ -175,10 +130,6 @@ spec:
                           is_hidden:
                             type: boolean
                           on_demand_extraction:
-                            description: 'Allows parameters to be defined in snake case, but passed as camel case.
-
-
-                              Errors are output in camel case.'
                             type: object
                             properties:
                               extraction_state:
@@ -194,10 +145,6 @@ spec:
                             nullable: true
                             type: array
                             items:
-                              description: 'Allows parameters to be defined in snake case, but passed as camel case.
-
-
-                                Errors are output in camel case.'
                               type: object
                               properties:
                                 field:
@@ -208,30 +155,9 @@ spec:
                               - dashboard_id
                               - field
                     widget_type:
-                      description: 'Dataset the widget queries, such as error-events, spans, logs or issue.
-
-
-                        * `discover`
-
-                        * `issue`
-
-                        * `metrics`
-
-                        * `error-events`
-
-                        * `transaction-like`
-
-                        * `spans`
-
-                        * `logs`
-
-                        * `tracemetrics`
-
-                        * `preprod-app-size`'
                       nullable: true
                       type: string
                     limit:
-                      description: Maximum number of series or rows the widget shows.
                       nullable: true
                       type: integer
                     layout:
@@ -239,16 +165,12 @@ spec:
                       type: object
                       properties:
                         x:
-                          description: Column position (0-indexed).
                           type: integer
                         "y":
-                          description: Row position (0-indexed).
                           type: integer
                         w:
-                          description: Width in grid columns (1-6).
                           type: integer
                         h:
-                          description: Height in grid rows.
                           type: integer
                       required:
                       - h
@@ -256,79 +178,50 @@ spec:
                       - x
                       - "y"
                     axis_range:
-                      description: 'Y-axis range: auto or dataMin.
-
-
-                        * `auto`
-
-                        * `dataMin`'
                       nullable: true
                       type: string
                     legend_type:
-                      description: 'Legend style: default or breakdown.
-
-
-                        * `default`
-
-                        * `breakdown`'
                       nullable: true
                       type: string
               projects:
-                description: The saved projects filter for this dashboard.
                 type: array
                 items:
                   type: integer
               environment:
-                description: The saved environment filter for this dashboard.
                 nullable: true
                 type: array
                 items:
                   type: string
               period:
-                description: The saved time range period for this dashboard.
                 nullable: true
                 type: string
               start:
-                description: The saved start time for this dashboard.
                 nullable: true
                 type: string
               end:
-                description: The saved end time for this dashboard.
                 nullable: true
                 type: string
               filters:
-                description: The saved filters for this dashboard.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               utc:
-                description: Setting that lets you display saved time range for this dashboard in UTC.
                 type: boolean
               permissions:
-                description: Permissions that restrict users from editing dashboards
                 nullable: true
                 type: object
                 properties:
                   is_editable_by_everyone:
-                    description: Whether the dashboard is editable by everyone.
                     type: boolean
                   teams_with_edit_access:
-                    description: List of team IDs that have edit access to a dashboard.
                     type: array
                     items:
                       type: integer
                 required:
                 - is_editable_by_everyone
               query_priority:
-                description: 'The query priority
-
-
-                  * `normal`
-
-                  * `faster`'
                 nullable: true
                 type: string
               is_favorited:
-                description: Favorite the dashboard automatically for the request user
                 type: boolean
               connectionRef:
                 type: object

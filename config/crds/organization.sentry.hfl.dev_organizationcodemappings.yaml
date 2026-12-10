@@ -54,16 +54,12 @@ spec:
                 type: string
               integrationId:
                 type: string
-                description: Sentry integration ID.
               repositoryId:
                 type: string
-                description: Sentry organization repository ID.
               projectId:
                 type: string
-                description: Sentry project ID.
               defaultBranch:
                 type: string
-                description: Default branch of the repository.
               stackRoot:
                 type: string
               sourceRoot:

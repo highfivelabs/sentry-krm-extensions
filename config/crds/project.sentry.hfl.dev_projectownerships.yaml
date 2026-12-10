@@ -55,22 +55,12 @@ spec:
                 type: string
                 description: Fills {project_id_or_slug} in /projects/{organization_id_or_slug}/{project_id_or_slug}/ownership/.
               raw:
-                description: Raw input for ownership configuration. See the [Ownership Rules Documentation](/product/issues/ownership-rules/) to learn more.
                 type: string
               fallthrough:
-                description: A boolean determining who to assign ownership to when an ownership rule has no match. If set to `True`, all project members are made owners. Otherwise, no owners are set.
                 type: boolean
               autoAssignment:
-                description: 'Auto-assignment settings. The available options are:
-
-                  - Auto Assign to Issue Owner
-
-                  - Auto Assign to Suspect Commits
-
-                  - Turn off Auto-Assignment'
                 type: string
               codeownersAutoSync:
-                description: Set to `True` to sync issue owners with CODEOWNERS updates in a release.
                 type: boolean
               connectionRef:
                 type: object

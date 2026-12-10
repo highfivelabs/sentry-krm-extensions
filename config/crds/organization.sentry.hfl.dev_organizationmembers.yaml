@@ -52,19 +52,8 @@ spec:
                 type: string
                 description: Fills {organization_id_or_slug} in /organizations/{organization_id_or_slug}/members/{member_id}/.
               email:
-                description: The email address to send the invitation to.
                 type: string
               role:
-                description: 'Deprecated, use `orgRole`. The organization-level role to assign.
-
-
-                  * `member` - Member
-
-                  * `admin` - Admin
-
-                  * `manager` - Manager
-
-                  * `owner` - Owner'
                 type: string
                 enum:
                 - member
@@ -72,7 +61,6 @@ spec:
                 - manager
                 - owner
               orgRole:
-                description: "The organization-level role of the new member. Roles include:\n\n* `billing` - Can manage payment and compliance details.\n* `member` - Can view and act on events, as well as view most other data within the organization.\n* `manager` - Has full management access to all teams and projects. Can also manage\n        the organization's membership.\n* `owner` - Has unrestricted access to the organization, it"
                 type: string
                 enum:
                 - billing
@@ -81,25 +69,20 @@ spec:
                 - owner
                 - admin
               teams:
-                description: Deprecated, use `teamRoles`. Slugs of teams to add the member to.
                 type: array
                 items:
                   x-kubernetes-preserve-unknown-fields: true
               teamRoles:
-                description: "The team and team-roles assigned to the member. Team roles can be either:\n        - `contributor` - Can view and act on issues. Depending on organization settings, they can also add team members.\n        - `admin` - Has full management access to their team's membership and projects."
                 nullable: true
                 type: array
                 items:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
               sendInvite:
-                description: Whether or not to send an invite notification through email. Defaults to True.
                 type: boolean
               reinvite:
-                description: Whether or not to re-invite a user who has already been invited to the organization. Defaults to True.
                 type: boolean
               regenerate:
-                description: Reissue the invite token, invalidating any previously sent invite link.
                 type: boolean
               connectionRef:
                 type: object
