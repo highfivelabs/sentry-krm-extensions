@@ -62,15 +62,12 @@ spec:
                 type: string
               username:
                 type: string
-                description: HTTP basic auth username.
               password:
                 type: string
-                description: HTTP basic auth password.
               bucket:
                 type: string
               region:
                 type: string
-                description: AWS region (for s3).
               accessKey:
                 type: string
               secretKey:
@@ -81,7 +78,6 @@ spec:
                 type: string
               layout:
                 type: object
-                description: Directory layout configuration.
                 x-kubernetes-preserve-unknown-fields: true
               connectionRef:
                 type: object

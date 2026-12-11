@@ -55,18 +55,14 @@ spec:
                 type: string
                 description: Fills {project_id_or_slug} in /organizations/{organization_id_or_slug}/detectors/{detector_id}/.
               name:
-                description: Name of the monitor.
                 type: string
               type:
-                description: The type of monitor - `metric_issue`.
                 type: string
               workflowIds:
-                description: The IDs of the alerts to connect this monitor to. Use the 'Fetch Alerts' endpoint to find the IDs.
                 type: array
                 items:
                   type: integer
               dataSources:
-                description: "\n            The data sources for the metric monitor to use based on what you want to measure.\n\n            The schema of each data source lists the `aggregate` values that its `dataset` and\n            `eventTypes` accept.\n\n            `timeWindow` is measured in seconds. Cron Monitors use schedules instead of this field.\n            Legacy metric alert rules expressed this value in minutes, so m"
                 type: array
                 items:
                   type: object
@@ -80,12 +76,10 @@ spec:
                       - events_analytics_platform
                       - metrics
                     query:
-                      description: A search query to filter the events, such as `is:unresolved`.
                       type: string
                     aggregate:
                       type: string
                     time_window:
-                      description: The time window to aggregate over, in seconds.
                       type: integer
                     environment:
                       nullable: true
@@ -108,23 +102,14 @@ spec:
                   - query
                   - time_window
               config:
-                description: "\n            The issue detection type configuration.\n\n\n            - `detectionType`\n                - `static`: Threshold based monitor\n                - `percent`: Change based monitor\n                - `dynamic`: Dynamic monitor\n            - `comparisonDelta`: If selecting a **change** detection type, the comparison delta is the time period, in seconds, at which to compare against historical d"
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               conditionGroup:
-                description: "\n            Issue detection configuration for when to create an issue and at what priority level.\n\n\n            - `logicType`: `any`\n            - `type`: Any of `gt` (greater than), `gte` (greater than or equal), `lt` (less than), `lte` (less than or equal), or `anomaly_detection` (dynamic)\n            - `comparison`: Any positive integer. This is threshold that must be crossed for the monitor t"
                 type: object
                 properties:
                   id:
                     type: integer
                   logicType:
-                    description: '* `any`
-
-                      * `any-short`
-
-                      * `all`
-
-                      * `none`'
                     type: string
                     enum:
                     - any
@@ -138,15 +123,12 @@ spec:
                 required:
                 - logicType
               owner:
-                description: "\n            The ID user or team who owns the monitor or alert prefaced by the string 'user' or 'team'.\n\n            **User**\n            ```json\n                \"user:123456\"\n            ```\n\n            **Team**\n            ```json\n                \"team:456789\"\n            ```\n        "
                 nullable: true
                 type: string
               description:
-                description: A description of the monitor. Will be used in the resulting issue.
                 nullable: true
                 type: string
               enabled:
-                description: Set to False if you want to disable the monitor.
                 type: boolean
               connectionRef:
                 type: object

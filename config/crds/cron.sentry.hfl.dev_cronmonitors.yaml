@@ -52,78 +52,26 @@ spec:
                 type: string
                 description: Fills {organization_id_or_slug} in /organizations/{organization_id_or_slug}/monitors/{monitor_id_or_slug}/.
               project:
-                description: The project ID or slug to associate the monitor to.
                 type: string
               name:
-                description: Name of the monitor. Used for notifications. If not set the slug will be derived from your monitor name.
                 type: string
               config:
-                description: The configuration for the monitor.
                 type: object
                 properties:
                   schedule_type:
-                    description: 'Currently supports "crontab" or "interval"
-
-
-                      * `crontab`
-
-                      * `interval`'
                     type: string
                     enum:
                     - crontab
                     - interval
                   schedule:
-                    description: Varies depending on the schedule_type. Is either a crontab string, or a 2 element tuple for intervals (e.g. [1, 'day'])
                     x-kubernetes-preserve-unknown-fields: true
                   checkin_margin:
-                    description: How long (in minutes) after the expected checkin time will we wait until we consider the checkin to have been missed.
                     nullable: true
                     type: integer
                   max_runtime:
-                    description: How long (in minutes) is the checkin allowed to run for in CheckInStatus.IN_PROGRESS before it is considered failed. Maximum 10080 (7 days).
                     nullable: true
                     type: integer
                   timezone:
-                    description: 'tz database style timezone string
-
-
-                      * `Africa/Abidjan`
-
-                      * `Africa/Accra`
-
-                      * `Africa/Addis_Ababa`
-
-                      * `Africa/Algiers`
-
-                      * `Africa/Asmara`
-
-                      * `Africa/Asmera`
-
-                      * `Africa/Bamako`
-
-                      * `Africa/Bangui`
-
-                      * `Africa/Banjul`
-
-                      * `Africa/Bissau`
-
-                      * `Africa/Blantyre`
-
-                      * `Africa/Brazzaville`
-
-                      * `Africa/Bujumbura`
-
-                      * `Africa/Cairo`
-
-                      * `Africa/Casablanca`
-
-                      * `Africa/Ceuta`
-
-                      * `Africa/Conakry`
-
-                      * `Africa/Dakar`
-
-                      * `Africa/Dar_es_Salaam'
                     type: string
                     enum:
                     - Africa/Abidjan
@@ -726,35 +674,24 @@ spec:
                     - localtime
                     - ""
                   failure_issue_threshold:
-                    description: How many consecutive missed or failed check-ins in a row before creating a new issue.
                     nullable: true
                     type: integer
                   recovery_threshold:
-                    description: How many successful check-ins in a row before resolving an issue.
                     nullable: true
                     type: integer
                 required:
                 - schedule
               slug:
-                description: Uniquely identifies your monitor within your organization. Changing this slug will require updates to any instrumented check-in calls.
                 type: string
               status:
-                description: 'Status of the monitor. Disabled monitors will not accept events and will not count towards the monitor quota.
-
-
-                  * `active`
-
-                  * `disabled`'
                 type: string
                 enum:
                 - active
                 - disabled
               owner:
-                description: The ID of the team or user that owns the monitor. (eg. user:51 or team:6)
                 nullable: true
                 type: string
               is_muted:
-                description: Disable creation of monitor incidents
                 type: boolean
               connectionRef:
                 type: object

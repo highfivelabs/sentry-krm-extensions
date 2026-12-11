@@ -58,7 +58,6 @@ spec:
                 type: string
               installation:
                 type: string
-                description: Integration installation ID.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same
