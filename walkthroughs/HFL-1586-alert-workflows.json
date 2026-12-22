@@ -1,0 +1,29 @@
+{
+  "summary": "Adds the Alert kind, on Sentry's workflows API, for sentry_alert. MetricAlert no longer claims to stand in for it: it calls the legacy alert-rules API, which takes a different body.",
+  "primer": {
+    "question": "Does each kind call the same API as the Terraform resource it stands in for?",
+    "use_cases": [
+      {
+        "name": "A team moves a sentry_alert off Terraform",
+        "teams": ["Deploying team"],
+        "resources": ["Alert", "Detector"],
+        "decided": ["Alert calls the workflows API and links monitors by detectorIds"],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Alert is a generated kind on the workflows path",
+      "rationale": "The provider's sentry_alert creates a workflow. Its triggers, action filters and monitor IDs have no place in a metric alert rule, so the old mapping could not express one.",
+      "example": "Someone moving a sentry_alert writes an Alert with triggers, actionFilters and detectorIds. Before, the only kind offered was MetricAlert, which has none of those fields.",
+      "eli5": "We had labelled an old form as the new one. Now there is a real new form."
+    }
+  ],
+  "risks": [
+    "Permissions: the manager's ClusterRole now covers alerts in alert.sentry.hfl.dev. No new verbs.",
+    "Secrets: none added.",
+    "Not proven against the real API: tested against the fake only."
+  ],
+  "questions": []
+}
