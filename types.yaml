@@ -225,7 +225,6 @@ kinds:
   serverFields:
     browserSdk:
       choices: []
-    browserSdkVersion: example-browserSdkVersion
     dateCreated: '2000-01-01T00:00:00Z'
     dsn:
       cdn: example-cdn
@@ -241,13 +240,6 @@ kinds:
       secret: example-secret
       security: example-security
       unreal: example-unreal
-    dynamicSdkLoaderOptions:
-      hasDebug: true
-      hasFeedback: true
-      hasLogsAndMetrics: true
-      hasPerformance: true
-      hasReplay: true
-    isActive: true
     label: example-label
     projectId: 1
     public: example-public
@@ -547,28 +539,13 @@ kinds:
     name: example-name
   serverFields:
     access: []
-    allowedDomains: []
-    autofixAutomationTuning: example-autofixAutomationTuning
     avatar: {}
-    builtinSymbolSources: []
     color: example-color
-    dataScrubber: true
-    dataScrubberDefaults: true
     dateCreated: '2000-01-01T00:00:00Z'
-    debugFilesRole: example-debugFilesRole
-    defaultEnvironment: example-defaultEnvironment
     derivedGroupingEnhancements: example-derivedGroupingEnhancements
-    digestsMaxDelay: 1
-    digestsMinDelay: 1
-    dynamicSamplingBiases: []
-    enableAutoReleaseCreation: true
-    enableNativeSourceServerMapping: true
     features: []
-    fingerprintingRules: example-fingerprintingRules
     firstEvent: '2000-01-01T00:00:00Z'
     firstTransactionEvent: true
-    groupingConfig: example-groupingConfig
-    groupingEnhancements: example-groupingEnhancements
     hasAccess: true
     hasFeedbacks: true
     hasFlags: true
@@ -590,12 +567,9 @@ kinds:
     hasReplays: true
     hasSessions: true
     hasTraceMetrics: true
-    highlightContext: {}
     highlightPreset:
       context: {}
       tags: []
-    highlightTags: []
-    isBookmarked: true
     isDynamicallySampled: true
     isInternal: true
     isMember: true
@@ -623,39 +597,19 @@ kinds:
         name: example-name
     platforms: []
     processingIssues: 1
-    relayPiiConfig: example-relayPiiConfig
-    resolveAge: 1
-    safeFields: []
-    scmSourceContextEnabled: true
-    scrapeJavaScript: true
-    scrubIPAddresses: true
-    secondaryGroupingConfig: example-secondaryGroupingConfig
-    secondaryGroupingExpiry: 1
-    securityToken: example-securityToken
-    securityTokenHeader: example-securityTokenHeader
     seerNightshiftTweaks: example-seerNightshiftTweaks
-    seerScannerAutomation: true
-    sensitiveFields: []
     sessionStats:
       currentCrashFreeRate: 1
       hasHealthData: true
       previousCrashFreeRate: 1
     stats: example-stats
     status: example-status
-    storeCrashReports: 1
-    subjectPrefix: example-subjectPrefix
-    subjectTemplate: example-subjectTemplate
-    symbolSources: example-symbolSources
     team:
       id: example-id
       name: example-name
       slug: example-slug
     teams: []
-    tempestFetchScreenshots: true
     transactionStats: []
-    verifySSL: true
-  secretOutputs:
-  - securityToken
   readiness: live
 - kind: ProjectCodeownersFile
   group: project.sentry.hfl.dev

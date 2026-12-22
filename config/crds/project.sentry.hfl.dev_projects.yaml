@@ -64,6 +64,125 @@ spec:
                 type: string
               default_rules:
                 type: boolean
+              digestsMinDelay:
+                type: integer
+              digestsMaxDelay:
+                type: integer
+              securityToken:
+                type: string
+              securityTokenHeader:
+                type: string
+              isBookmarked:
+                type: boolean
+              autofixAutomationTuning:
+                type: string
+                enum:
+                - "off"
+                - super_low
+                - low
+                - medium
+                - high
+                - always
+              seerScannerAutomation:
+                type: boolean
+              subjectPrefix:
+                type: string
+              subjectTemplate:
+                type: string
+              resolveAge:
+                nullable: true
+                type: integer
+              highlightContext:
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
+              highlightTags:
+                type: array
+                items:
+                  type: string
+              verifySSL:
+                type: boolean
+              defaultEnvironment:
+                nullable: true
+                type: string
+              dataScrubber:
+                type: boolean
+              dataScrubberDefaults:
+                type: boolean
+              sensitiveFields:
+                type: array
+                items:
+                  type: string
+              safeFields:
+                type: array
+                items:
+                  type: string
+              storeCrashReports:
+                nullable: true
+                type: integer
+              relayPiiConfig:
+                nullable: true
+                type: string
+              builtinSymbolSources:
+                type: array
+                items:
+                  type: string
+              symbolSources:
+                nullable: true
+                type: string
+              enableNativeSourceServerMapping:
+                type: boolean
+              scrubIPAddresses:
+                type: boolean
+              groupingConfig:
+                nullable: true
+                type: string
+              groupingEnhancements:
+                nullable: true
+                type: string
+              fingerprintingRules:
+                nullable: true
+                type: string
+              secondaryGroupingConfig:
+                nullable: true
+                type: string
+              secondaryGroupingExpiry:
+                nullable: true
+                type: integer
+              scrapeJavaScript:
+                type: boolean
+              enableAutoReleaseCreation:
+                type: boolean
+              allowedDomains:
+                type: array
+                items:
+                  type: string
+              dynamicSamplingBiases:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      enum:
+                      - boostEnvironments
+                      - boostKeyTransactions
+                      - boostLatestRelease
+                      - boostLowVolumeTransactions
+                      - boostReplayId
+                      - ignoreHealthChecks
+                      - minimumSampleRate
+                      - recalibrationRule
+                    active:
+                      type: boolean
+                  required:
+                  - id
+              tempestFetchScreenshots:
+                type: boolean
+              scmSourceContextEnabled:
+                type: boolean
+              debugFilesRole:
+                nullable: true
+                type: string
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -103,14 +222,6 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-              writeSecretRef:
-                type: object
-                description: "A Secret in this namespace to write what the API answers in securityToken to, one key each; this object owns it. The API may answer them only when it creates the resource: without this they are lost. They are never in the status."
-                properties:
-                  name:
-                    type: string
-                required:
-                - name
             x-kubernetes-validations:
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)

@@ -6,6 +6,10 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd) root=$(cd "$here/../.." && pwd)
 "$here/fetch-specs.sh"
-python3 "${RUNTIME:-$root/../krm-rest-runtime}/gen/krmgen.py" "$here/vendor.yaml" "$root"
+# Beside vendor.yaml, whose spec paths are relative to it.
+expanded="$here/vendor.expanded.yaml"
+trap 'rm -f "$expanded"' EXIT
+python3 "$here/updatefields.py" "$here/vendor.yaml" "$expanded"
+python3 "${RUNTIME:-$root/../krm-rest-runtime}/gen/krmgen.py" "$expanded" "$root"
 python3 "$root/hack/handwritten/merge.py" "$root"
 python3 "${RUNTIME:-$root/../krm-rest-runtime}/gen/examples.py" "$root"
