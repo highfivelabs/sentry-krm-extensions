@@ -55,8 +55,10 @@ spec:
                 type: string
                 description: Fills {project_id_or_slug} in /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/.
               raw:
+                description: The raw contents of the CODEOWNERS file.
                 type: string
               codeMappingId:
+                description: The ID of the code mapping used to translate repository paths to stack trace paths.
                 type: string
               connectionRef:
                 type: object

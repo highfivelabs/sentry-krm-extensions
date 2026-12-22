@@ -55,10 +55,34 @@ spec:
                 type: string
                 description: Fills {team_id_or_slug} in /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/{external_team_id}/.
               team_id:
+                description: ID of the Sentry team to link to the external team.
                 type: integer
               external_name:
+                description: The associated name for the provider.
                 type: string
               provider:
+                description: 'The provider of the external actor.
+
+
+                  * `github`
+
+                  * `github_enterprise`
+
+                  * `jira_server`
+
+                  * `slack`
+
+                  * `slack_staging`
+
+                  * `perforce`
+
+                  * `gitlab`
+
+                  * `cursor_origin`
+
+                  * `msteams`
+
+                  * `custom_scm`'
                 type: string
                 enum:
                 - github
@@ -72,8 +96,10 @@ spec:
                 - msteams
                 - custom_scm
               integration_id:
+                description: The Integration ID.
                 type: integer
               external_id:
+                description: The associated user ID for provider.
                 nullable: true
                 type: string
               connectionRef:

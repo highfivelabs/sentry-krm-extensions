@@ -52,9 +52,11 @@ spec:
                 type: string
                 description: Fills {organization_id_or_slug} in /organizations/{organization_id_or_slug}/org-auth-tokens/{token_id}/.
               name:
+                description: Required. A name for the token, up to 255 characters, to tell it apart from the organization's other tokens.
                 nullable: true
                 type: string
               scopes:
+                description: "Scopes to grant the token. Org auth tokens can only be granted `org:ci`, which is also the default: `[\"org:ci\"]`."
                 type: array
                 items:
                   type: string
