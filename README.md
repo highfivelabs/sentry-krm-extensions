@@ -95,7 +95,7 @@ and pass `--groups` to the manager.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-Every one of the 24 Terraform gap types has a kind.
+Every one of the 28 Terraform gap types has a kind.
 <!-- END generated: not covered -->
 
 ## For agents (MCP)

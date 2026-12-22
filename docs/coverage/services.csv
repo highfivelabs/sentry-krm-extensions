@@ -1,5 +1,5 @@
 service,resources_total,resources_official,resources_ours_beyond,pct_covered
-organizations,16,0,6,37.5
-projects,11,0,3,27.3
+organizations,17,0,7,41.2
+projects,11,0,4,36.4
 sentry-apps,1,0,0,0.0
-teams,1,0,1,100.0
+teams,2,0,2,100.0
