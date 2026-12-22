@@ -8,20 +8,28 @@ publishes no operator; the only two community ones
 last updated in 2021 and 2023 and cover teams, projects and client keys only.
 
 By the numbers: `jianyuan/sentry` (officially sponsored by Sentry; community tier on
-the registry) is at version 0.15.8 with 24 resources and
-29,510,829 downloads. Operators cover 0. This repository adds
-**21 kinds** standing in for **24 of 24 (100%)** of them (10 generated from Sentry's
-OpenAPI spec covering 11 resources, plus 11 hand-written descriptors covering 13 resources).
+the registry) is at version 0.19.0 with 28 resources and
+32,135,410 downloads. Operators cover 0. This repository adds
+**24 kinds** standing in for **28 of 28 (100%)** of them (13 generated from Sentry's
+OpenAPI spec covering 15 resources, plus 11 hand-written descriptors covering 13 resources).
 
 **Notes.** Every Sentry path ends in a slash; requests keep it.
 `Detector` stands in for both `sentry_uptime_monitor` and `sentry_metric_monitor`, and a
 field that is invalid for the detector's `type` fails at the API. `MetricAlert` stands in
 for both `sentry_metric_alert` and `sentry_alert`. `ProjectSpikeProtection` stands in for
 both `sentry_project_spike_protection` and `sentry_all_projects_spike_protection`
-(set `projects: ["__ALL_PROJECTS__"]` for org-wide spike protection).
+(set `projects: ["__ALL_PROJECTS__"]` for org-wide spike protection). `Organization` also
+stands in for `sentry_organization_data_scrubbing`: its scrubbing fields are the
+organization's own.
+
+Sentry answers an `OrganizationAuthToken`'s token only when it creates it, so set
+`writeSecretRef.name` or the token is lost. The token cannot be changed, only deleted.
+An `ExternalTeam` is read from its team's list, under other names than it is written
+(`externalName` for `external_name`), so a change made in Sentry to those fields is not
+put back.
 
 **Readiness:** **9 kinds** are proven `live` against `sentry.io` (`TestEveryKindLive`);
-the remaining **12 kinds** are `fake` (proven against the fake API built from `types.yaml`
+the remaining **15 kinds** are `fake` (proven against the fake API built from `types.yaml`
 via `TestEveryKindOnFake`, skipped in `hack/live/live.yaml` where the test organization
 lacks integrations and member write access, uses newer Detectors/Workflows instead of legacy endpoints,
 or where read-back uses a different shape).
@@ -72,12 +80,15 @@ and pass `--groups` to the manager.
 | --- | --- | --- | --- |
 | `cron.sentry.hfl.dev/v1alpha1` `CronMonitor` | `sentry_cron_monitor` | crud | `GET /organizations/{organization_id_or_slug}/monitors/{monitor_id_or_slug}/` |
 | `dashboard.sentry.hfl.dev/v1alpha1` `Dashboard` | `sentry_dashboard` | crud | `GET /organizations/{organization_id_or_slug}/dashboards/{dashboard_id}/` |
+| `external.sentry.hfl.dev/v1alpha1` `ExternalTeam` | `sentry_external_team` | crud | `GET /teams/{organization_id_or_slug}/{team_id_or_slug}/` |
 | `key.sentry.hfl.dev/v1alpha1` `Key` | `sentry_key` | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/keys/{key_id}/` |
 | `detector.sentry.hfl.dev/v1alpha1` `Detector` | `sentry_metric_monitor`, `sentry_uptime_monitor` | crud | `GET /organizations/{organization_id_or_slug}/detectors/{detector_id}/` |
 | `notification.sentry.hfl.dev/v1alpha1` `NotificationAction` | `sentry_notification_action` | crud | `GET /organizations/{organization_id_or_slug}/notifications/actions/{action_id}/` |
-| `organization.sentry.hfl.dev/v1alpha1` `Organization` | `sentry_organization` | settings | `GET /organizations/{organization_id_or_slug}/` |
+| `organization.sentry.hfl.dev/v1alpha1` `Organization` | `sentry_organization`, `sentry_organization_data_scrubbing` | settings | `GET /organizations/{organization_id_or_slug}/` |
+| `organization.sentry.hfl.dev/v1alpha1` `OrganizationAuthToken` | `sentry_organization_auth_token` | crud | `GET /organizations/{organization_id_or_slug}/org-auth-tokens/` |
 | `organization.sentry.hfl.dev/v1alpha1` `OrganizationMember` | `sentry_organization_member` | crud | `GET /organizations/{organization_id_or_slug}/members/{member_id}/` |
 | `project.sentry.hfl.dev/v1alpha1` `Project` | `sentry_project` | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/` |
+| `project.sentry.hfl.dev/v1alpha1` `ProjectCodeownersFile` | `sentry_project_codeowners` | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/` |
 | `project.sentry.hfl.dev/v1alpha1` `ProjectOwnership` | `sentry_project_ownership` | settings | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/ownership/` |
 | `team.sentry.hfl.dev/v1alpha1` `Team` | `sentry_team` | crud | `GET /teams/{organization_id_or_slug}/{team_id_or_slug}/` |
 | `alert.sentry.hfl.dev/v1alpha1` `IssueAlert` | `sentry_issue_alert` | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/rules/{rule_id}/` |
@@ -95,7 +106,7 @@ and pass `--groups` to the manager.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-Every one of the 24 Terraform gap types has a kind.
+Every one of the 28 Terraform gap types has a kind.
 <!-- END generated: not covered -->
 
 ## For agents (MCP)
