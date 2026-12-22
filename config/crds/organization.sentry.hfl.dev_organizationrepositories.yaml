@@ -5,7 +5,7 @@ metadata:
   name: organizationrepositories.organization.sentry.hfl.dev
   annotations:
     hfl.dev/terraform: sentry_organization_repository
-    hfl.dev/api-path: /organizations/{organization_id_or_slug}/repos/{repository_id}/
+    hfl.dev/api-path: /organizations/{organization_id_or_slug}/repos/
     hfl.dev/readiness: fake
 spec:
   group: organization.sentry.hfl.dev
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: 'OrganizationRepository: crud resource at /organizations/{organization_id_or_slug}/repos/{repository_id}/.
+        description: 'OrganizationRepository: crud resource at /organizations/{organization_id_or_slug}/repos/.
           Terraform equivalent: sentry_organization_repository. Fields keep the API''s
           own names.'
         properties:

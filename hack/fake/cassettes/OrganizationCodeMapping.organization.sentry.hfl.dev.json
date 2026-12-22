@@ -12,21 +12,21 @@
       "body": "{\"defaultBranch\":\"main\",\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"defaultBranch\":\"main\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}\n"
+      "response": "{\"defaultBranch\":\"main\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\"}\n"
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/code-mappings/270000011/",
+      "path": "/organizations/example-organization-id-or-slug/code-mappings/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaultBranch\":\"main\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}\n"
+      "response": "[{\"defaultBranch\":\"main\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}]\n"
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/code-mappings/270000011/",
+      "path": "/organizations/example-organization-id-or-slug/code-mappings/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaultBranch\":\"main\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}\n"
+      "response": "[{\"defaultBranch\":\"main\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}]\n"
     },
     {
       "method": "PUT",
@@ -34,14 +34,14 @@
       "body": "{\"defaultBranch\":\"changed-defaultBranch\",\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaultBranch\":\"changed-defaultBranch\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}\n"
+      "response": "{\"defaultBranch\":\"changed-defaultBranch\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\"}\n"
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/code-mappings/270000011/",
+      "path": "/organizations/example-organization-id-or-slug/code-mappings/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaultBranch\":\"changed-defaultBranch\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}\n"
+      "response": "[{\"defaultBranch\":\"changed-defaultBranch\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}]\n"
     },
     {
       "method": "PUT",
@@ -49,14 +49,14 @@
       "body": "{\"defaultBranch\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaultBranch\":\"hfl-live-drift\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}\n"
+      "response": "{\"defaultBranch\":\"hfl-live-drift\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\"}\n"
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/code-mappings/270000011/",
+      "path": "/organizations/example-organization-id-or-slug/code-mappings/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaultBranch\":\"hfl-live-drift\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}\n"
+      "response": "[{\"defaultBranch\":\"hfl-live-drift\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}]\n"
     },
     {
       "method": "PUT",
@@ -64,14 +64,14 @@
       "body": "{\"defaultBranch\":\"changed-defaultBranch\",\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaultBranch\":\"changed-defaultBranch\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}\n"
+      "response": "{\"defaultBranch\":\"changed-defaultBranch\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\"}\n"
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/code-mappings/270000011/",
+      "path": "/organizations/example-organization-id-or-slug/code-mappings/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"defaultBranch\":\"changed-defaultBranch\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}\n"
+      "response": "[{\"defaultBranch\":\"changed-defaultBranch\",\"id\":270000011,\"integrationId\":\"12345\",\"projectId\":\"11111\",\"repositoryId\":\"67890\"}]\n"
     },
     {
       "method": "DELETE",
@@ -80,10 +80,10 @@
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/code-mappings/270000011/",
-      "status": 404,
-      "contentType": "text/plain; charset=utf-8",
-      "response": "{\"message\":\"Not Found\"}\n"
+      "path": "/organizations/example-organization-id-or-slug/code-mappings/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[]\n"
     }
   ]
 }

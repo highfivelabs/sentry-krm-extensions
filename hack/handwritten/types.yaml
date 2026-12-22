@@ -214,7 +214,10 @@ kinds:
     path: /organizations/{organization_id_or_slug}/repos/
   read:
     method: GET
-    path: /organizations/{organization_id_or_slug}/repos/{repository_id}/
+    path: /organizations/{organization_id_or_slug}/repos/
+    find:
+      field: id
+      param: repository_id
   delete:
     method: DELETE
     path: /organizations/{organization_id_or_slug}/repos/{repository_id}/
@@ -224,6 +227,10 @@ kinds:
   id:
     param: repository_id
     from: id
+  writeOnly:
+  - provider
+  - identifier
+  - installation
   terraform:
   - sentry_organization_repository
   sample:
@@ -255,7 +262,10 @@ kinds:
     path: /organizations/{organization_id_or_slug}/code-mappings/
   read:
     method: GET
-    path: /organizations/{organization_id_or_slug}/code-mappings/{code_mapping_id}/
+    path: /organizations/{organization_id_or_slug}/code-mappings/
+    find:
+      field: id
+      param: code_mapping_id
   update:
     method: PUT
     path: /organizations/{organization_id_or_slug}/code-mappings/{code_mapping_id}/
@@ -268,6 +278,8 @@ kinds:
   id:
     param: code_mapping_id
     from: id
+  writeOnly:
+  - repositoryId
   terraform:
   - sentry_organization_code_mapping
   sample:
@@ -383,7 +395,11 @@ kinds:
   shape: upsert
   read:
     method: GET
-    path: /organizations/{organization_id_or_slug}/members/{member_id}/teams/{team_id_or_slug}/
+    path: /organizations/{organization_id_or_slug}/members/{member_id}/
+    find:
+      list: teamRoles
+      field: teamSlug
+      param: team_id_or_slug
   update:
     method: POST
     path: /organizations/{organization_id_or_slug}/members/{member_id}/teams/{team_id_or_slug}/
@@ -423,8 +439,9 @@ kinds:
   read:
     method: GET
     path: /organizations/{organization_id_or_slug}/integrations/{integration_id}/
+    envelope: configData
   update:
-    method: PUT
+    method: POST
     path: /organizations/{organization_id_or_slug}/integrations/{integration_id}/
   params:
   - name: organization_id_or_slug
@@ -462,8 +479,9 @@ kinds:
   read:
     method: GET
     path: /organizations/{organization_id_or_slug}/integrations/{integration_id}/
+    envelope: configData
   update:
-    method: PUT
+    method: POST
     path: /organizations/{organization_id_or_slug}/integrations/{integration_id}/
   params:
   - name: organization_id_or_slug

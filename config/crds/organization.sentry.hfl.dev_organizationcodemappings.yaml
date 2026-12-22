@@ -5,7 +5,7 @@ metadata:
   name: organizationcodemappings.organization.sentry.hfl.dev
   annotations:
     hfl.dev/terraform: sentry_organization_code_mapping
-    hfl.dev/api-path: /organizations/{organization_id_or_slug}/code-mappings/{code_mapping_id}/
+    hfl.dev/api-path: /organizations/{organization_id_or_slug}/code-mappings/
     hfl.dev/readiness: fake
 spec:
   group: organization.sentry.hfl.dev
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: 'OrganizationCodeMapping: crud resource at /organizations/{organization_id_or_slug}/code-mappings/{code_mapping_id}/.
+        description: 'OrganizationCodeMapping: crud resource at /organizations/{organization_id_or_slug}/code-mappings/.
           Terraform equivalent: sentry_organization_code_mapping. Fields keep the
           API''s own names.'
         properties:
