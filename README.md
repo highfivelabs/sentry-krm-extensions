@@ -10,13 +10,14 @@ last updated in 2021 and 2023 and cover teams, projects and client keys only.
 By the numbers: `jianyuan/sentry` (officially sponsored by Sentry; community tier on
 the registry) is at version 0.19.0 with 28 resources and
 32,135,410 downloads. Operators cover 0. This repository adds
-**24 kinds** standing in for **28 of 28 (100%)** of them (13 generated from Sentry's
-OpenAPI spec covering 15 resources, plus 11 hand-written descriptors covering 13 resources).
+**25 kinds** standing in for **28 of 28 (100%)** of them (14 generated from Sentry's
+OpenAPI spec covering 16 resources, plus 11 hand-written descriptors covering 12 resources).
 
 **Notes.** Every Sentry path ends in a slash; requests keep it.
 `Detector` stands in for both `sentry_uptime_monitor` and `sentry_metric_monitor`, and a
-field that is invalid for the detector's `type` fails at the API. `MetricAlert` stands in
-for both `sentry_metric_alert` and `sentry_alert`. `ProjectSpikeProtection` stands in for
+field that is invalid for the detector's `type` fails at the API. `Alert` stands in for `sentry_alert`,
+Sentry's workflow alerts, and names its monitors in `detectorIds`; `MetricAlert` stands
+in for the legacy `sentry_metric_alert`. `ProjectSpikeProtection` stands in for
 both `sentry_project_spike_protection` and `sentry_all_projects_spike_protection`
 (set `projects: ["__ALL_PROJECTS__"]` for org-wide spike protection). `Organization` also
 stands in for `sentry_organization_data_scrubbing`: its scrubbing fields are the
@@ -29,7 +30,7 @@ An `ExternalTeam` is read from its team's list, under other names than it is wri
 put back.
 
 **Readiness:** **9 kinds** are proven `live` against `sentry.io` (`TestEveryKindLive`);
-the remaining **15 kinds** are `fake` (proven against the fake API built from `types.yaml`
+the remaining **16 kinds** are `fake` (proven against the fake API built from `types.yaml`
 via `TestEveryKindOnFake`, skipped in `hack/live/live.yaml` where the test organization
 lacks integrations and member write access, uses newer Detectors/Workflows instead of legacy endpoints,
 or where read-back uses a different shape).
@@ -91,8 +92,9 @@ and pass `--groups` to the manager.
 | `project.sentry.hfl.dev/v1alpha1` `ProjectCodeownersFile` | `sentry_project_codeowners` | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/` |
 | `project.sentry.hfl.dev/v1alpha1` `ProjectOwnership` | `sentry_project_ownership` | settings | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/ownership/` |
 | `team.sentry.hfl.dev/v1alpha1` `Team` | `sentry_team` | crud | `GET /teams/{organization_id_or_slug}/{team_id_or_slug}/` |
+| `alert.sentry.hfl.dev/v1alpha1` `Alert` | `sentry_alert` | crud | `GET /organizations/{organization_id_or_slug}/workflows/{workflow_id}/` |
 | `alert.sentry.hfl.dev/v1alpha1` `IssueAlert` | `sentry_issue_alert` | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/rules/{rule_id}/` |
-| `alert.sentry.hfl.dev/v1alpha1` `MetricAlert` | `sentry_metric_alert`, `sentry_alert` | crud | `GET /organizations/{organization_id_or_slug}/alert-rules/{alert_rule_id}/` |
+| `alert.sentry.hfl.dev/v1alpha1` `MetricAlert` | `sentry_metric_alert` | crud | `GET /organizations/{organization_id_or_slug}/alert-rules/{alert_rule_id}/` |
 | `plugin.sentry.hfl.dev/v1alpha1` `Plugin` | `sentry_plugin` | upsert | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/plugins/{plugin_id}/` |
 | `organization.sentry.hfl.dev/v1alpha1` `OrganizationRepository` | `sentry_organization_repository` | crud | `GET /organizations/{organization_id_or_slug}/repos/{repository_id}/` |
 | `organization.sentry.hfl.dev/v1alpha1` `OrganizationCodeMapping` | `sentry_organization_code_mapping` | crud | `GET /organizations/{organization_id_or_slug}/code-mappings/{code_mapping_id}/` |

@@ -5,6 +5,42 @@ connection:
   version: v1alpha1
   kind: Connection
 kinds:
+- kind: Alert
+  group: alert.sentry.hfl.dev
+  version: v1alpha1
+  plural: alerts
+  shape: crud
+  create:
+    method: POST
+    path: /organizations/{organization_id_or_slug}/workflows/
+  read:
+    method: GET
+    path: /organizations/{organization_id_or_slug}/workflows/{workflow_id}/
+  update:
+    method: PUT
+    path: /organizations/{organization_id_or_slug}/workflows/{workflow_id}/
+  delete:
+    method: DELETE
+    path: /organizations/{organization_id_or_slug}/workflows/{workflow_id}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  id:
+    param: workflow_id
+    from: id
+  terraform:
+  - sentry_alert
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    name: example-name
+  serverFields:
+    createdBy: example-createdBy
+    dateCreated: '2000-01-01T00:00:00Z'
+    dateUpdated: '2000-01-01T00:00:00Z'
+    lastTriggered: '2000-01-01T00:00:00Z'
+    organizationId: example-organizationId
+    type: example-type
+  readiness: fake
 - kind: CronMonitor
   group: cron.sentry.hfl.dev
   version: v1alpha1
@@ -840,7 +876,6 @@ kinds:
     from: id
   terraform:
   - sentry_metric_alert
-  - sentry_alert
   sample:
     organizationIdOrSlug: example-organization-id-or-slug
     name: example-metric-alert

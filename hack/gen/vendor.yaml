@@ -18,6 +18,8 @@ specs:
 trailingSlash: true
 overrides:
   map:
+    # Sentry's alerts are workflows; the legacy metric alert rules are MetricAlert.
+    sentry_alert: /organizations/{organization_id_or_slug}/workflows/{workflow_id}/
     sentry_cron_monitor: /organizations/{organization_id_or_slug}/monitors/{monitor_id_or_slug}/
     sentry_uptime_monitor: /organizations/{organization_id_or_slug}/detectors/{detector_id}/
     sentry_metric_monitor: /organizations/{organization_id_or_slug}/detectors/{detector_id}/

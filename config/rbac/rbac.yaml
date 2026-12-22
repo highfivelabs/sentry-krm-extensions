@@ -29,6 +29,7 @@ rules:
   - project.sentry.hfl.dev
   - team.sentry.hfl.dev
   resources:
+  - alerts
   - cronmonitors
   - dashboards
   - detectors
@@ -61,6 +62,7 @@ rules:
   - patch
 - apiGroups: *id001
   resources:
+  - alerts/status
   - cronmonitors/status
   - dashboards/status
   - detectors/status
@@ -91,6 +93,7 @@ rules:
   - patch
 - apiGroups: *id001
   resources:
+  - alerts/finalizers
   - cronmonitors/finalizers
   - dashboards/finalizers
   - detectors/finalizers

@@ -104,7 +104,6 @@ kinds:
     from: id
   terraform:
   - sentry_metric_alert
-  - sentry_alert
   sample:
     organizationIdOrSlug: example-organization-id-or-slug
     name: example-metric-alert

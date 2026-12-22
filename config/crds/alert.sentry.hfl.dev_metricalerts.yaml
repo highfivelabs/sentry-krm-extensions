@@ -4,7 +4,7 @@ kind: CustomResourceDefinition
 metadata:
   name: metricalerts.alert.sentry.hfl.dev
   annotations:
-    hfl.dev/terraform: sentry_metric_alert, sentry_alert
+    hfl.dev/terraform: sentry_metric_alert
     hfl.dev/api-path: /organizations/{organization_id_or_slug}/alert-rules/{alert_rule_id}/
     hfl.dev/readiness: fake
 spec:
@@ -38,8 +38,7 @@ spec:
       openAPIV3Schema:
         type: object
         description: 'MetricAlert: crud resource at /organizations/{organization_id_or_slug}/alert-rules/{alert_rule_id}/.
-          Terraform equivalent: sentry_metric_alert, sentry_alert. Fields keep the
-          API''s own names.'
+          Terraform equivalent: sentry_metric_alert. Fields keep the API''s own names.'
         properties:
           apiVersion:
             type: string
