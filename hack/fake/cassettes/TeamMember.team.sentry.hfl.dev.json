@@ -8,10 +8,10 @@
   "interactions": [
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/members/12345/teams/example-team/",
-      "status": 404,
-      "contentType": "text/plain; charset=utf-8",
-      "response": "{\"message\":\"Not Found\"}\n"
+      "path": "/organizations/example-organization-id-or-slug/members/12345/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"teamRoles\":[]}\n"
     },
     {
       "method": "POST",
@@ -19,21 +19,14 @@
       "body": "{}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{}\n"
+      "response": "{\"teamSlug\":\"example-team\"}\n"
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/members/12345/teams/example-team/",
+      "path": "/organizations/example-organization-id-or-slug/members/12345/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{}\n"
-    },
-    {
-      "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/members/12345/teams/example-team/",
-      "status": 200,
-      "contentType": "application/json",
-      "response": "{}\n"
+      "response": "{\"teamRoles\":[{\"teamSlug\":\"example-team\"}]}\n"
     },
     {
       "method": "DELETE",
@@ -42,10 +35,10 @@
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/members/12345/teams/example-team/",
-      "status": 404,
-      "contentType": "text/plain; charset=utf-8",
-      "response": "{\"message\":\"Not Found\"}\n"
+      "path": "/organizations/example-organization-id-or-slug/members/12345/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"teamRoles\":[]}\n"
     }
   ]
 }

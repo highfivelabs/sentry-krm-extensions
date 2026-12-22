@@ -5,7 +5,7 @@ metadata:
   name: teammembers.team.sentry.hfl.dev
   annotations:
     hfl.dev/terraform: sentry_team_member
-    hfl.dev/api-path: /organizations/{organization_id_or_slug}/members/{member_id}/teams/{team_id_or_slug}/
+    hfl.dev/api-path: /organizations/{organization_id_or_slug}/members/{member_id}/
     hfl.dev/readiness: fake
 spec:
   group: team.sentry.hfl.dev
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: 'TeamMember: upsert resource at /organizations/{organization_id_or_slug}/members/{member_id}/teams/{team_id_or_slug}/.
+        description: 'TeamMember: upsert resource at /organizations/{organization_id_or_slug}/members/{member_id}/.
           Terraform equivalent: sentry_team_member. Fields keep the API''s own names.'
         properties:
           apiVersion:

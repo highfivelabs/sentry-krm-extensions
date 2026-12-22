@@ -21,10 +21,10 @@ Terraform gap types: 24 of 24 covered by these kinds.
 | IssueAlert | `alert.sentry.hfl.dev` | crud | `/projects/{organization_id_or_slug}/{project_id_or_slug}/rules/{rule_id}/` | `sentry_issue_alert` | fake |
 | MetricAlert | `alert.sentry.hfl.dev` | crud | `/organizations/{organization_id_or_slug}/alert-rules/{alert_rule_id}/` | `sentry_metric_alert`, `sentry_alert` | fake |
 | Plugin | `plugin.sentry.hfl.dev` | upsert | `/projects/{organization_id_or_slug}/{project_id_or_slug}/plugins/{plugin_id}/` | `sentry_plugin` | fake |
-| OrganizationRepository | `organization.sentry.hfl.dev` | crud | `/organizations/{organization_id_or_slug}/repos/{repository_id}/` | `sentry_organization_repository` | fake |
-| OrganizationCodeMapping | `organization.sentry.hfl.dev` | crud | `/organizations/{organization_id_or_slug}/code-mappings/{code_mapping_id}/` | `sentry_organization_code_mapping` | fake |
+| OrganizationRepository | `organization.sentry.hfl.dev` | crud | `/organizations/{organization_id_or_slug}/repos/` | `sentry_organization_repository` | fake |
+| OrganizationCodeMapping | `organization.sentry.hfl.dev` | crud | `/organizations/{organization_id_or_slug}/code-mappings/` | `sentry_organization_code_mapping` | fake |
 | ProjectSymbolSource | `project.sentry.hfl.dev` | crud | `/projects/{organization_id_or_slug}/{project_id_or_slug}/symbol-sources/{symbol_source_id}/` | `sentry_project_symbol_source` | fake |
-| TeamMember | `team.sentry.hfl.dev` | upsert | `/organizations/{organization_id_or_slug}/members/{member_id}/teams/{team_id_or_slug}/` | `sentry_team_member` | fake |
+| TeamMember | `team.sentry.hfl.dev` | upsert | `/organizations/{organization_id_or_slug}/members/{member_id}/` | `sentry_team_member` | fake |
 | IntegrationOpsgenie | `integration.sentry.hfl.dev` | settings | `/organizations/{organization_id_or_slug}/integrations/{integration_id}/` | `sentry_integration_opsgenie` | fake |
 | IntegrationPagerduty | `integration.sentry.hfl.dev` | settings | `/organizations/{organization_id_or_slug}/integrations/{integration_id}/` | `sentry_integration_pagerduty` | fake |
 | ProjectInboundDataFilter | `project.sentry.hfl.dev` | settings | `/projects/{organization_id_or_slug}/{project_id_or_slug}/filters/` | `sentry_project_inbound_data_filter` | live |

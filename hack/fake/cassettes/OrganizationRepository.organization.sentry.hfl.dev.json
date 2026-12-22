@@ -12,14 +12,14 @@
       "body": "{\"identifier\":\"example-org/example-repo\",\"installation\":\"12345\",\"provider\":\"integrations:github\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000010,\"identifier\":\"example-org/example-repo\",\"installation\":\"12345\",\"provider\":\"integrations:github\"}\n"
+      "response": "{\"id\":270000010}\n"
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/repos/270000010/",
+      "path": "/organizations/example-organization-id-or-slug/repos/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000010,\"identifier\":\"example-org/example-repo\",\"installation\":\"12345\",\"provider\":\"integrations:github\"}\n"
+      "response": "[{\"id\":270000010,\"identifier\":\"example-org/example-repo\",\"installation\":\"12345\",\"provider\":\"integrations:github\"}]\n"
     },
     {
       "method": "DELETE",
@@ -28,10 +28,10 @@
     },
     {
       "method": "GET",
-      "path": "/organizations/example-organization-id-or-slug/repos/270000010/",
-      "status": 404,
-      "contentType": "text/plain; charset=utf-8",
-      "response": "{\"message\":\"Not Found\"}\n"
+      "path": "/organizations/example-organization-id-or-slug/repos/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "[]\n"
     }
   ]
 }

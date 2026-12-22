@@ -11,17 +11,17 @@
       "path": "/organizations/example-organization-id-or-slug/integrations/12345/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{}\n"
+      "response": "{\"configData\":{}}\n"
     },
     {
       "method": "GET",
       "path": "/organizations/example-organization-id-or-slug/integrations/12345/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{}\n"
+      "response": "{\"configData\":{}}\n"
     },
     {
-      "method": "PUT",
+      "method": "POST",
       "path": "/organizations/example-organization-id-or-slug/integrations/12345/",
       "body": "{\"team_table\":[{\"integration_key\":\"{{redacted}}\",\"team\":\"example-team\"}]}",
       "status": 200,
@@ -33,10 +33,10 @@
       "path": "/organizations/example-organization-id-or-slug/integrations/12345/",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"team_table\":[{\"integration_key\":\"{{redacted}}\",\"team\":\"example-team\"}]}"
+      "response": "{\"configData\":{\"team_table\":[{\"integration_key\":\"{{redacted}}\",\"team\":\"example-team\"}]}}"
     },
     {
-      "method": "PUT",
+      "method": "POST",
       "path": "/organizations/example-organization-id-or-slug/integrations/12345/",
       "body": "{}",
       "status": 200,
