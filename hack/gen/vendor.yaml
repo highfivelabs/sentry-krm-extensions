@@ -16,6 +16,10 @@ specs:
 - file: specs/sentry.json
   url: https://raw.githubusercontent.com/getsentry/sentry-api-schema/d8e95f7f3c95b8aa5f60983f6f2239b71ac529d6/openapi-derefed.json
 trailingSlash: true
+# Items whose update takes fields their create does not (updatefields.py).
+updateFields:
+- /projects/{organization_id_or_slug}/{project_id_or_slug}/
+- /projects/{organization_id_or_slug}/{project_id_or_slug}/keys/{key_id}/
 overrides:
   map:
     # Sentry's alerts are workflows; the legacy metric alert rules are MetricAlert.
