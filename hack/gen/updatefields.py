@@ -10,7 +10,10 @@ its spec fields from that create's body, which leaves out what only the update
 takes (a project's data scrubbing). For each item path under vendor.yaml's
 `updateFields`, add every field the item's PUT takes that the create does not,
 if its GET returns it: the reconciler sends it once the read shows it differs.
-A field the read never returns is left out, as it would never be sent.
+A field the read never returns is left out, as it would never be sent. So is
+one the generator counts as a secret output (a project's securityToken): as a
+spec field it would be held in plain text and copied into status, and the kind
+would lose writeSecretRef.
 """
 import json
 import os
@@ -19,6 +22,13 @@ import sys
 import yaml
 
 PROSE = ("description", "summary", "title", "example", "examples")
+# krm-rest-runtime krmgen.py's SECRET_ENDS: how it names a secret output.
+SECRET_ENDS = ("secret", "password", "token", "privatekey", "apikey", "accesskey", "secretkey", "signingkey", "sharedkey")
+
+
+def secret(name):
+    n = name.lower().replace("_", "").replace("-", "")
+    return n.endswith(SECRET_ENDS) and not n.startswith(("masked", "redacted", "hashed"))
 
 
 def facts(s):
@@ -53,7 +63,7 @@ def main():
         coll = item.rstrip("/").rsplit("/", 1)[0] + "/"
         create = body(paths[cfg["overrides"]["creates"].get(item, coll)]["post"])
         read = body(paths[item]["get"], "200")
-        add = {name: facts(s) for name, s in body(paths[item]["put"]).items() if name in read and name not in create}
+        add = {name: facts(s) for name, s in body(paths[item]["put"]).items() if name in read and name not in create and not secret(name)}
         if not add:
             sys.exit(f"updateFields: {item} adds nothing")
         extra.setdefault(item, {}).update(add)

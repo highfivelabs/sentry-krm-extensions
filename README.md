@@ -31,8 +31,9 @@ put back.
 
 `Project` and `Key` also take the settings only their update takes (data scrubbing,
 grouping, digests, the loader script's options). They are applied on the sync after the
-object is created. Not covered: `relay_automatic_json_expansion`, and `sentry_project`'s
-inline inbound filters (use `ProjectInboundDataFilter`).
+object is created. Not covered: `relay_automatic_json_expansion`, `securityToken` (a
+secret: it is not a spec field; `writeSecretRef` still writes the one Sentry answers to a
+Secret), and `sentry_project`'s inline inbound filters (use `ProjectInboundDataFilter`).
 
 **Readiness:** **9 kinds** are proven `live` against `sentry.io` (`TestEveryKindLive`);
 the remaining **16 kinds** are `fake` (proven against the fake API built from `types.yaml`

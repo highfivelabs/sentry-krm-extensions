@@ -597,6 +597,7 @@ kinds:
         name: example-name
     platforms: []
     processingIssues: 1
+    securityToken: example-securityToken
     seerNightshiftTweaks: example-seerNightshiftTweaks
     sessionStats:
       currentCrashFreeRate: 1
@@ -610,6 +611,8 @@ kinds:
       slug: example-slug
     teams: []
     transactionStats: []
+  secretOutputs:
+  - securityToken
   readiness: live
 - kind: ProjectCodeownersFile
   group: project.sentry.hfl.dev
