@@ -148,6 +148,8 @@ kinds:
       type: string
     timeWindow:
       type: number
+    comparisonDelta:
+      type: integer
     thresholdType:
       type: integer
     resolveThreshold:
