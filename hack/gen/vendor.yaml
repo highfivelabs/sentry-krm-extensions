@@ -51,6 +51,11 @@ overrides:
   listReads:
     /organizations/{organization_id_or_slug}/org-auth-tokens/:
       field: id
+  # A workflow takes detector IDs as integers or strings and reads back strings
+  # (the Terraform provider sends strings); as integers they would always differ.
+  extraFields:
+    /organizations/{organization_id_or_slug}/workflows/{workflow_id}/:
+      detectorIds: {type: array, items: {type: string}}
   # A deleted cron monitor still reads by its ID until a deletion task runs
   # (more than ten minutes on the live run); its slug is freed at once.
   idFrom:
