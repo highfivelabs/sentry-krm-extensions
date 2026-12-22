@@ -29,6 +29,11 @@ An `ExternalTeam` is read from its team's list, under other names than it is wri
 (`externalName` for `external_name`), so a change made in Sentry to those fields is not
 put back.
 
+`Project` and `Key` also take the settings only their update takes (data scrubbing,
+grouping, digests, the loader script's options). They are applied on the sync after the
+object is created. Not covered: `relay_automatic_json_expansion`, and `sentry_project`'s
+inline inbound filters (use `ProjectInboundDataFilter`).
+
 **Readiness:** **9 kinds** are proven `live` against `sentry.io` (`TestEveryKindLive`);
 the remaining **16 kinds** are `fake` (proven against the fake API built from `types.yaml`
 via `TestEveryKindOnFake`, skipped in `hack/live/live.yaml` where the test organization
