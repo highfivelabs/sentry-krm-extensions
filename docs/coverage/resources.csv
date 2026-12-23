@@ -3,7 +3,7 @@ organizations,/organizations/{organization_id_or_slug}/,settings,sentry_organiza
 organizations,/organizations/{organization_id_or_slug}/dashboards/{dashboard_id}/,crud,sentry_dashboard,,Dashboard
 organizations,/organizations/{organization_id_or_slug}/detectors/,upsert,,,
 organizations,/organizations/{organization_id_or_slug}/detectors/{detector_id}/,crud,sentry_metric_monitor;sentry_uptime_monitor,,Detector
-organizations,/organizations/{organization_id_or_slug}/discover/saved/{query_id}/,crud,,,
+organizations,/organizations/{organization_id_or_slug}/discover/saved/{query_id}/,crud,,,DiscoverSavedQuery
 organizations,/organizations/{organization_id_or_slug}/issues/,upsert,,,
 organizations,/organizations/{organization_id_or_slug}/issues/{issue_id}/,upsert,,,
 organizations,/organizations/{organization_id_or_slug}/issues/{issue_id}/integrations/{integration_id}/,upsert,,,
@@ -11,7 +11,7 @@ organizations,/organizations/{organization_id_or_slug}/members/{member_id}/,crud
 organizations,/organizations/{organization_id_or_slug}/monitors/{monitor_id_or_slug}/,crud,sentry_cron_monitor,,CronMonitor
 organizations,/organizations/{organization_id_or_slug}/notifications/actions/{action_id}/,crud,sentry_notification_action,,NotificationAction
 organizations,/organizations/{organization_id_or_slug}/org-auth-tokens/{token_id}/,crud,sentry_organization_auth_token,,OrganizationAuthToken
-organizations,/organizations/{organization_id_or_slug}/releases/{version}/,crud,,,
+organizations,/organizations/{organization_id_or_slug}/releases/{version}/,crud,,,OrganizationRelease
 organizations,/organizations/{organization_id_or_slug}/releases/{version}/files/{file_id}/,crud,,,
 organizations,/organizations/{organization_id_or_slug}/scim/v2/Groups/{team_id_or_slug},crud,,,
 organizations,/organizations/{organization_id_or_slug}/scim/v2/Users/{member_id},crud,,,
@@ -27,6 +27,6 @@ projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/keys/{key_id}/
 projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/monitors/{monitor_id_or_slug}/,upsert,,,
 projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/ownership/,settings,sentry_project_ownership,,ProjectOwnership
 projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/releases/{version}/files/{file_id}/,crud,,,
-sentry-apps,/sentry-apps/{sentry_app_id_or_slug}/,upsert,,,
+sentry-apps,/sentry-apps/{sentry_app_id_or_slug}/,settings,,,IntegrationSentryApp
 teams,/teams/{organization_id_or_slug}/{team_id_or_slug}/,crud,sentry_team,,ExternalTeam;Team
 teams,/teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/{external_team_id}/,crud,sentry_external_team,,ExternalTeam

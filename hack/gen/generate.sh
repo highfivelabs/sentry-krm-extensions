@@ -15,6 +15,8 @@ trap 'rm -rf "$expanded" "$generator"' EXIT
 python3 "$here/updatefields.py" "$here/vendor.yaml" "$expanded"
 cp "${RUNTIME:-$root/../krm-rest-runtime}"/gen/*.py "$generator/"
 patch -s -f -F 0 -d "$generator" -p1 < "$here/api-kinds.patch"
+# overrides.protect, deletion protection: also HFL-1640.
+patch -s -f -F 0 -d "$generator" -p1 < "$here/protect.patch"
 python3 "$generator/krmgen.py" "$expanded" "$root"
 python3 "$root/hack/handwritten/merge.py" "$root"
 python3 "${RUNTIME:-$root/../krm-rest-runtime}/gen/examples.py" "$root"

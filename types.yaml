@@ -770,6 +770,209 @@ kinds:
     projects: []
     teamRole: example-teamRole
   readiness: live
+- kind: DiscoverSavedQuery
+  group: discover.sentry.hfl.dev
+  version: v1alpha1
+  plural: discoversavedqueries
+  shape: crud
+  create:
+    method: POST
+    path: /organizations/{organization_id_or_slug}/discover/saved/
+  read:
+    method: GET
+    path: /organizations/{organization_id_or_slug}/discover/saved/{query_id}/
+  update:
+    method: PUT
+    path: /organizations/{organization_id_or_slug}/discover/saved/{query_id}/
+  delete:
+    method: DELETE
+    path: /organizations/{organization_id_or_slug}/discover/saved/{query_id}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  id:
+    param: query_id
+    from: id
+  writeOnly:
+  - groupby
+  - limit
+  - rollup
+  terraform: []
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    name: Errors by release
+    queryDataset: error-events
+    fields:
+    - release
+    - count()
+    query: level:error
+    range: 14d
+  serverFields:
+    createdBy:
+      avatarUrl: example-avatarUrl
+      dateJoined: example-dateJoined
+      email: example-email
+      emails: []
+      experiments: {}
+      has2fa: true
+      hasPasswordAuth: true
+      id: example-id
+      isActive: true
+      isManaged: true
+      isStaff: true
+      isSuperuser: true
+      isSuspended: true
+      lastActive: example-lastActive
+      lastLogin: example-lastLogin
+      name: example-name
+      username: example-username
+    datasetSource: example-datasetSource
+    dateCreated: '2000-01-01T00:00:00Z'
+    dateUpdated: '2000-01-01T00:00:00Z'
+    expired: true
+    exploreQuery:
+      changedReason:
+        columns: []
+        equations: []
+        orderby: []
+      dataset: spans
+      expired: true
+      id: example-id
+      isPrebuilt: true
+      name: example-name
+      projects: []
+    lastVisited: '2000-01-01T00:00:00Z'
+    position: 1
+    starred: true
+  readiness: fake
+- kind: IntegrationSentryApp
+  group: integration.sentry.hfl.dev
+  version: v1alpha1
+  plural: integrationsentryapps
+  shape: settings
+  read:
+    method: GET
+    path: /sentry-apps/{sentry_app_id_or_slug}/
+  update:
+    method: PUT
+    path: /sentry-apps/{sentry_app_id_or_slug}/
+  params:
+  - name: sentry_app_id_or_slug
+    field: sentryAppIdOrSlug
+  writeOnly:
+  - clientSecret
+  - features
+  - isInternal
+  - schema
+  - webhookHeaders
+  terraform: []
+  sample:
+    sentryAppIdOrSlug: example-sentry-app-id-or-slug
+    name: Example integration
+    scopes:
+    - event:read
+    webhookUrl: https://example.com/sentry-webhook
+  serverFields:
+    avatars: []
+    clientId: example-clientId
+    clientSecret: example-clientSecret
+    datePublished: '2000-01-01T00:00:00Z'
+    featureData: []
+    isDisabled: true
+    metadata: example-metadata
+    owner:
+      id: 1
+      slug: example-slug
+    popularity: 1
+    slug: example-slug
+    status: unpublished
+    uuid: 00000000-0000-0000-0000-000000000000
+    webhookEvents: []
+  readiness: fake
+- kind: OrganizationRelease
+  group: organization.sentry.hfl.dev
+  version: v1alpha1
+  plural: organizationreleases
+  shape: crud
+  create:
+    method: POST
+    path: /organizations/{organization_id_or_slug}/releases/
+  read:
+    method: GET
+    path: /organizations/{organization_id_or_slug}/releases/{version}/
+  update:
+    method: PUT
+    path: /organizations/{organization_id_or_slug}/releases/{version}/
+  delete:
+    method: DELETE
+    path: /organizations/{organization_id_or_slug}/releases/{version}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  id:
+    param: version
+    from: version
+  writeOnly:
+  - commits
+  - headCommits
+  - owner
+  - projects
+  - refs
+  createOnly:
+  - owner
+  - projects
+  - version
+  protect: the release and its files, which may have been made by CI before this object
+  terraform: []
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    projects:
+    - example-project
+    version: my-app@1.2.3+4
+  serverFields:
+    adoptionStages: {}
+    authors: []
+    commitCount: 1
+    currentProjectMeta: {}
+    data: {}
+    dateCreated: '2000-01-01T00:00:00Z'
+    dateStarted: '2000-01-01T00:00:00Z'
+    deployCount: 1
+    firstEvent: '2000-01-01T00:00:00Z'
+    id: 1
+    lastCommit:
+      dateCreated: example-dateCreated
+      id: example-id
+      message: example-message
+      pullRequest:
+        author: example-author
+        dateCreated: example-dateCreated
+        externalUrl: example-externalUrl
+        id: example-id
+        mergedAt: example-mergedAt
+        message: example-message
+        repository:
+          dateCreated: example-dateCreated
+          id: example-id
+          name: example-name
+        status: merged
+        title: example-title
+      suspectCommitType: example-suspectCommitType
+    lastDeploy:
+      dateFinished: example-dateFinished
+      environment: example-environment
+      id: example-id
+      name: example-name
+    lastEvent: '2000-01-01T00:00:00Z'
+    newGroups: 1
+    shortVersion: example-shortVersion
+    userAgent: example-userAgent
+    versionInfo:
+      buildHash: example-buildHash
+      package: example-package
+      version:
+        raw: example-raw
+  readiness: fake
 - kind: ProjectCustomInboundFilter
   group: project.sentry.hfl.dev
   version: v1alpha1

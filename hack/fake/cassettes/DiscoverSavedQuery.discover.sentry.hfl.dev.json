@@ -1,0 +1,89 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "project": "{{run}}",
+    "team": "{{run}}"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/",
+      "body": "{\"fields\":[\"release\",\"count()\"],\"name\":\"Errors by release\",\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"createdBy\":{\"avatarUrl\":\"{{redacted}}\",\"dateJoined\":\"example-dateJoined\",\"email\":\"{{redacted}}\",\"emails\":[],\"experiments\":{},\"has2fa\":true,\"hasPasswordAuth\":true,\"id\":\"example-id\",\"isActive\":true,\"isManaged\":true,\"isStaff\":true,\"isSuperuser\":true,\"isSuspended\":true,\"lastActive\":\"example-lastActive\",\"lastLogin\":\"example-lastLogin\",\"name\":\"{{redacted}}\",\"username\":\"{{redacted}}\"},\"datasetSource\":\"example-datasetSource\",\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateUpdated\":\"2000-01-01T00:00:00Z\",\"expired\":true,\"exploreQuery\":{\"changedReason\":{\"columns\":[],\"equations\":[],\"orderby\":[]},\"dataset\":\"spans\",\"expired\":true,\"id\":\"example-id\",\"isPrebuilt\":true,\"name\":\"example-name\",\"projects\":[]},\"fields\":[\"release\",\"count()\"],\"id\":270000015,\"lastVisited\":\"2000-01-01T00:00:00Z\",\"name\":\"Errors by release\",\"position\":1,\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\",\"starred\":true}"
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"createdBy\":{\"avatarUrl\":\"{{redacted}}\",\"dateJoined\":\"example-dateJoined\",\"email\":\"{{redacted}}\",\"emails\":[],\"experiments\":{},\"has2fa\":true,\"hasPasswordAuth\":true,\"id\":\"example-id\",\"isActive\":true,\"isManaged\":true,\"isStaff\":true,\"isSuperuser\":true,\"isSuspended\":true,\"lastActive\":\"example-lastActive\",\"lastLogin\":\"example-lastLogin\",\"name\":\"{{redacted}}\",\"username\":\"{{redacted}}\"},\"datasetSource\":\"example-datasetSource\",\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateUpdated\":\"2000-01-01T00:00:00Z\",\"expired\":true,\"exploreQuery\":{\"changedReason\":{\"columns\":[],\"equations\":[],\"orderby\":[]},\"dataset\":\"spans\",\"expired\":true,\"id\":\"example-id\",\"isPrebuilt\":true,\"name\":\"example-name\",\"projects\":[]},\"fields\":[\"release\",\"count()\"],\"id\":270000015,\"lastVisited\":\"2000-01-01T00:00:00Z\",\"name\":\"Errors by release\",\"position\":1,\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\",\"starred\":true}"
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"createdBy\":{\"avatarUrl\":\"{{redacted}}\",\"dateJoined\":\"example-dateJoined\",\"email\":\"{{redacted}}\",\"emails\":[],\"experiments\":{},\"has2fa\":true,\"hasPasswordAuth\":true,\"id\":\"example-id\",\"isActive\":true,\"isManaged\":true,\"isStaff\":true,\"isSuperuser\":true,\"isSuspended\":true,\"lastActive\":\"example-lastActive\",\"lastLogin\":\"example-lastLogin\",\"name\":\"{{redacted}}\",\"username\":\"{{redacted}}\"},\"datasetSource\":\"example-datasetSource\",\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateUpdated\":\"2000-01-01T00:00:00Z\",\"expired\":true,\"exploreQuery\":{\"changedReason\":{\"columns\":[],\"equations\":[],\"orderby\":[]},\"dataset\":\"spans\",\"expired\":true,\"id\":\"example-id\",\"isPrebuilt\":true,\"name\":\"example-name\",\"projects\":[]},\"fields\":[\"release\",\"count()\"],\"id\":270000015,\"lastVisited\":\"2000-01-01T00:00:00Z\",\"name\":\"Errors by release\",\"position\":1,\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\",\"starred\":true}"
+    },
+    {
+      "method": "PUT",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "body": "{\"fields\":[\"release\",\"count()\"],\"name\":\"changed-name\",\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"createdBy\":{\"avatarUrl\":\"{{redacted}}\",\"dateJoined\":\"example-dateJoined\",\"email\":\"{{redacted}}\",\"emails\":[],\"experiments\":{},\"has2fa\":true,\"hasPasswordAuth\":true,\"id\":\"example-id\",\"isActive\":true,\"isManaged\":true,\"isStaff\":true,\"isSuperuser\":true,\"isSuspended\":true,\"lastActive\":\"example-lastActive\",\"lastLogin\":\"example-lastLogin\",\"name\":\"{{redacted}}\",\"username\":\"{{redacted}}\"},\"datasetSource\":\"example-datasetSource\",\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateUpdated\":\"2000-01-01T00:00:00Z\",\"expired\":true,\"exploreQuery\":{\"changedReason\":{\"columns\":[],\"equations\":[],\"orderby\":[]},\"dataset\":\"spans\",\"expired\":true,\"id\":\"example-id\",\"isPrebuilt\":true,\"name\":\"example-name\",\"projects\":[]},\"fields\":[\"release\",\"count()\"],\"id\":270000015,\"lastVisited\":\"2000-01-01T00:00:00Z\",\"name\":\"changed-name\",\"position\":1,\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\",\"starred\":true}"
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"createdBy\":{\"avatarUrl\":\"{{redacted}}\",\"dateJoined\":\"example-dateJoined\",\"email\":\"{{redacted}}\",\"emails\":[],\"experiments\":{},\"has2fa\":true,\"hasPasswordAuth\":true,\"id\":\"example-id\",\"isActive\":true,\"isManaged\":true,\"isStaff\":true,\"isSuperuser\":true,\"isSuspended\":true,\"lastActive\":\"example-lastActive\",\"lastLogin\":\"example-lastLogin\",\"name\":\"{{redacted}}\",\"username\":\"{{redacted}}\"},\"datasetSource\":\"example-datasetSource\",\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateUpdated\":\"2000-01-01T00:00:00Z\",\"expired\":true,\"exploreQuery\":{\"changedReason\":{\"columns\":[],\"equations\":[],\"orderby\":[]},\"dataset\":\"spans\",\"expired\":true,\"id\":\"example-id\",\"isPrebuilt\":true,\"name\":\"example-name\",\"projects\":[]},\"fields\":[\"release\",\"count()\"],\"id\":270000015,\"lastVisited\":\"2000-01-01T00:00:00Z\",\"name\":\"changed-name\",\"position\":1,\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\",\"starred\":true}"
+    },
+    {
+      "method": "PUT",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"createdBy\":{\"avatarUrl\":\"{{redacted}}\",\"dateJoined\":\"example-dateJoined\",\"email\":\"{{redacted}}\",\"emails\":[],\"experiments\":{},\"has2fa\":true,\"hasPasswordAuth\":true,\"id\":\"example-id\",\"isActive\":true,\"isManaged\":true,\"isStaff\":true,\"isSuperuser\":true,\"isSuspended\":true,\"lastActive\":\"example-lastActive\",\"lastLogin\":\"example-lastLogin\",\"name\":\"{{redacted}}\",\"username\":\"{{redacted}}\"},\"datasetSource\":\"example-datasetSource\",\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateUpdated\":\"2000-01-01T00:00:00Z\",\"expired\":true,\"exploreQuery\":{\"changedReason\":{\"columns\":[],\"equations\":[],\"orderby\":[]},\"dataset\":\"spans\",\"expired\":true,\"id\":\"example-id\",\"isPrebuilt\":true,\"name\":\"example-name\",\"projects\":[]},\"fields\":[\"release\",\"count()\"],\"id\":270000015,\"lastVisited\":\"2000-01-01T00:00:00Z\",\"name\":\"hfl-live-drift\",\"position\":1,\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\",\"starred\":true}"
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"createdBy\":{\"avatarUrl\":\"{{redacted}}\",\"dateJoined\":\"example-dateJoined\",\"email\":\"{{redacted}}\",\"emails\":[],\"experiments\":{},\"has2fa\":true,\"hasPasswordAuth\":true,\"id\":\"example-id\",\"isActive\":true,\"isManaged\":true,\"isStaff\":true,\"isSuperuser\":true,\"isSuspended\":true,\"lastActive\":\"example-lastActive\",\"lastLogin\":\"example-lastLogin\",\"name\":\"{{redacted}}\",\"username\":\"{{redacted}}\"},\"datasetSource\":\"example-datasetSource\",\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateUpdated\":\"2000-01-01T00:00:00Z\",\"expired\":true,\"exploreQuery\":{\"changedReason\":{\"columns\":[],\"equations\":[],\"orderby\":[]},\"dataset\":\"spans\",\"expired\":true,\"id\":\"example-id\",\"isPrebuilt\":true,\"name\":\"example-name\",\"projects\":[]},\"fields\":[\"release\",\"count()\"],\"id\":270000015,\"lastVisited\":\"2000-01-01T00:00:00Z\",\"name\":\"hfl-live-drift\",\"position\":1,\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\",\"starred\":true}"
+    },
+    {
+      "method": "PUT",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "body": "{\"fields\":[\"release\",\"count()\"],\"name\":\"changed-name\",\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"createdBy\":{\"avatarUrl\":\"{{redacted}}\",\"dateJoined\":\"example-dateJoined\",\"email\":\"{{redacted}}\",\"emails\":[],\"experiments\":{},\"has2fa\":true,\"hasPasswordAuth\":true,\"id\":\"example-id\",\"isActive\":true,\"isManaged\":true,\"isStaff\":true,\"isSuperuser\":true,\"isSuspended\":true,\"lastActive\":\"example-lastActive\",\"lastLogin\":\"example-lastLogin\",\"name\":\"{{redacted}}\",\"username\":\"{{redacted}}\"},\"datasetSource\":\"example-datasetSource\",\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateUpdated\":\"2000-01-01T00:00:00Z\",\"expired\":true,\"exploreQuery\":{\"changedReason\":{\"columns\":[],\"equations\":[],\"orderby\":[]},\"dataset\":\"spans\",\"expired\":true,\"id\":\"example-id\",\"isPrebuilt\":true,\"name\":\"example-name\",\"projects\":[]},\"fields\":[\"release\",\"count()\"],\"id\":270000015,\"lastVisited\":\"2000-01-01T00:00:00Z\",\"name\":\"changed-name\",\"position\":1,\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\",\"starred\":true}"
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"createdBy\":{\"avatarUrl\":\"{{redacted}}\",\"dateJoined\":\"example-dateJoined\",\"email\":\"{{redacted}}\",\"emails\":[],\"experiments\":{},\"has2fa\":true,\"hasPasswordAuth\":true,\"id\":\"example-id\",\"isActive\":true,\"isManaged\":true,\"isStaff\":true,\"isSuperuser\":true,\"isSuspended\":true,\"lastActive\":\"example-lastActive\",\"lastLogin\":\"example-lastLogin\",\"name\":\"{{redacted}}\",\"username\":\"{{redacted}}\"},\"datasetSource\":\"example-datasetSource\",\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateUpdated\":\"2000-01-01T00:00:00Z\",\"expired\":true,\"exploreQuery\":{\"changedReason\":{\"columns\":[],\"equations\":[],\"orderby\":[]},\"dataset\":\"spans\",\"expired\":true,\"id\":\"example-id\",\"isPrebuilt\":true,\"name\":\"example-name\",\"projects\":[]},\"fields\":[\"release\",\"count()\"],\"id\":270000015,\"lastVisited\":\"2000-01-01T00:00:00Z\",\"name\":\"changed-name\",\"position\":1,\"query\":\"level:error\",\"queryDataset\":\"error-events\",\"range\":\"14d\",\"starred\":true}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-organization-id-or-slug/discover/saved/270000015/",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

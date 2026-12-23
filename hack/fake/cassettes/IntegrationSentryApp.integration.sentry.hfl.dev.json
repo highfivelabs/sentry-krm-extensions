@@ -1,0 +1,99 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "project": "{{run}}",
+    "team": "{{run}}"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[]}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "body": "{\"name\":\"Example integration\",\"scopes\":[\"event:read\"],\"webhookUrl\":\"https://example.com/sentry-webhook\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"Example integration\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"Example integration\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"Example integration\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "body": "{\"name\":\"changed-name\",\"scopes\":[\"event:read\"],\"webhookUrl\":\"https://example.com/sentry-webhook\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"changed-name\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"changed-name\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"hfl-live-drift\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"hfl-live-drift\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "body": "{\"name\":\"changed-name\",\"scopes\":[\"event:read\"],\"webhookUrl\":\"https://example.com/sentry-webhook\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"changed-name\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"changed-name\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/sentry-apps/example-sentry-app-id-or-slug/",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"avatars\":[],\"clientId\":\"example-clientId\",\"datePublished\":\"2000-01-01T00:00:00Z\",\"featureData\":[],\"isDisabled\":true,\"metadata\":\"example-metadata\",\"name\":\"changed-name\",\"owner\":{\"id\":1,\"slug\":\"example-slug\"},\"popularity\":1,\"scopes\":[\"event:read\"],\"slug\":\"example-slug\",\"status\":\"unpublished\",\"uuid\":\"00000000-0000-0000-0000-000000000000\",\"webhookEvents\":[],\"webhookUrl\":\"https://example.com/sentry-webhook\"}\n"
+    }
+  ]
+}

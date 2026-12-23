@@ -10,6 +10,8 @@ import (
 	"testing"
 
 	"sigs.k8s.io/yaml"
+
+	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 )
 
 // A project's securityToken is a secret the API answers: it goes to
@@ -44,4 +46,33 @@ func TestProjectSecurityTokenStaysSecret(t *testing.T) {
 	if strings.Contains(string(crd), " securityToken:\n") {
 		t.Error("the Project CRD has securityToken as a field, which holds it in plain text")
 	}
+}
+
+// A custom integration's client secret and webhook header values are in what
+// a read answers. They never reach status, and the masked client secret is
+// never copied into a Secret. The integration was made elsewhere, so deleting
+// the object leaves it.
+func TestSentryAppKeepsSecretsOutOfStatus(t *testing.T) {
+	file, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range file.Kinds {
+		if k.Kind != "IntegrationSentryApp" {
+			continue
+		}
+		for _, f := range []string{"clientSecret", "webhookHeaders"} {
+			if !k.IsWriteOnly(f) {
+				t.Errorf("IntegrationSentryApp: %s is not write-only, so it would be copied into status", f)
+			}
+		}
+		if len(k.SecretOutputs) != 0 {
+			t.Errorf("IntegrationSentryApp: secretOutputs %v would write a masked value to a Secret", k.SecretOutputs)
+		}
+		if k.Delete != nil {
+			t.Error("IntegrationSentryApp: deleting the object would delete the integration")
+		}
+		return
+	}
+	t.Error("types.yaml has no IntegrationSentryApp")
 }

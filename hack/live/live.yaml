@@ -185,3 +185,12 @@ kinds:
 
 - kind: ProjectServiceHook
   skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: DiscoverSavedQuery
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: OrganizationRelease
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: IntegrationSentryApp
+  skip: "no live run yet: made from the API description and tested on the fake API only"

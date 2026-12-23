@@ -70,6 +70,18 @@ rules:
   resources:
   - detectors/finalizers
   verbs: [update]
+- apiGroups: [discover.sentry.hfl.dev]
+  resources:
+  - discoversavedqueries
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [discover.sentry.hfl.dev]
+  resources:
+  - discoversavedqueries/status
+  verbs: [get, update, patch]
+- apiGroups: [discover.sentry.hfl.dev]
+  resources:
+  - discoversavedqueries/finalizers
+  verbs: [update]
 - apiGroups: [external.sentry.hfl.dev]
   resources:
   - externalteams
@@ -86,16 +98,19 @@ rules:
   resources:
   - integrationopsgenies
   - integrationpagerduties
+  - integrationsentryapps
   verbs: [get, list, watch, update, patch]
 - apiGroups: [integration.sentry.hfl.dev]
   resources:
   - integrationopsgenies/status
   - integrationpagerduties/status
+  - integrationsentryapps/status
   verbs: [get, update, patch]
 - apiGroups: [integration.sentry.hfl.dev]
   resources:
   - integrationopsgenies/finalizers
   - integrationpagerduties/finalizers
+  - integrationsentryapps/finalizers
   verbs: [update]
 - apiGroups: [key.sentry.hfl.dev]
   resources:
@@ -126,6 +141,7 @@ rules:
   - organizationauthtokens
   - organizationcodemappings
   - organizationmembers
+  - organizationreleases
   - organizationrepositories
   - organizations
   verbs: [get, list, watch, update, patch]
@@ -134,6 +150,7 @@ rules:
   - organizationauthtokens/status
   - organizationcodemappings/status
   - organizationmembers/status
+  - organizationreleases/status
   - organizationrepositories/status
   - organizations/status
   verbs: [get, update, patch]
@@ -142,6 +159,7 @@ rules:
   - organizationauthtokens/finalizers
   - organizationcodemappings/finalizers
   - organizationmembers/finalizers
+  - organizationreleases/finalizers
   - organizationrepositories/finalizers
   - organizations/finalizers
   verbs: [update]
