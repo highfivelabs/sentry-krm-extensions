@@ -9,9 +9,10 @@ last updated in 2021 and 2023 and cover teams, projects and client keys only.
 
 By the numbers: `jianyuan/sentry` (officially sponsored by Sentry; community tier on
 the registry) is at version 0.19.0 with 28 resources and
-32,135,410 downloads. Operators cover 0. This repository adds
-**25 kinds** standing in for **28 of 28 (100%)** of them (14 generated from Sentry's
-OpenAPI spec covering 16 resources, plus 11 hand-written descriptors covering 12 resources).
+32,135,410 downloads. Operators cover 0. This repository has
+**28 kinds**: 25 stand in for **28 of 28 (100%)** of them (14 generated from Sentry's
+OpenAPI spec covering 16 resources, plus 11 hand-written descriptors covering 12 resources),
+and 3 cover settings Terraform has no resource for.
 
 **Notes.** Every Sentry path ends in a slash; requests keep it.
 `Detector` stands in for both `sentry_uptime_monitor` and `sentry_metric_monitor`, and a
@@ -22,6 +23,11 @@ both `sentry_project_spike_protection` and `sentry_all_projects_spike_protection
 (set `projects: ["__ALL_PROJECTS__"]` for org-wide spike protection). `Organization` also
 stands in for `sentry_organization_data_scrubbing`: its scrubbing fields are the
 organization's own.
+
+`ProjectCustomInboundFilter` drops events that match every one of its conditions before
+they count against the quota; `ProjectInboundDataFilter` is Sentry's own fixed filters.
+`ProjectEnvironment` hides an environment the project already has. `ProjectServiceHook`
+needs the project's service hooks feature.
 
 Sentry answers an `OrganizationAuthToken`'s token only when it creates it, so set
 `writeSecretRef.name` or the token is lost. The token cannot be changed, only deleted.
@@ -96,7 +102,10 @@ and pass `--groups` to the manager.
 | `organization.sentry.hfl.dev/v1alpha1` `OrganizationMember` | `sentry_organization_member` | crud | `GET /organizations/{organization_id_or_slug}/members/{member_id}/` |
 | `project.sentry.hfl.dev/v1alpha1` `Project` | `sentry_project` | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/` |
 | `project.sentry.hfl.dev/v1alpha1` `ProjectCodeownersFile` | `sentry_project_codeowners` | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/` |
+| `project.sentry.hfl.dev/v1alpha1` `ProjectCustomInboundFilter` | — | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/` |
+| `project.sentry.hfl.dev/v1alpha1` `ProjectEnvironment` | — | settings | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/environments/{environment}/` |
 | `project.sentry.hfl.dev/v1alpha1` `ProjectOwnership` | `sentry_project_ownership` | settings | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/ownership/` |
+| `project.sentry.hfl.dev/v1alpha1` `ProjectServiceHook` | — | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/` |
 | `team.sentry.hfl.dev/v1alpha1` `Team` | `sentry_team` | crud | `GET /teams/{organization_id_or_slug}/{team_id_or_slug}/` |
 | `alert.sentry.hfl.dev/v1alpha1` `Alert` | `sentry_alert` | crud | `GET /organizations/{organization_id_or_slug}/workflows/{workflow_id}/` |
 | `alert.sentry.hfl.dev/v1alpha1` `IssueAlert` | `sentry_issue_alert` | crud | `GET /projects/{organization_id_or_slug}/{project_id_or_slug}/rules/{rule_id}/` |

@@ -176,3 +176,12 @@ kinds:
 
 - kind: ProjectSpikeProtection
   skip: Sentry reads back spike protection via project options["quotas:spike-protection-disabled"] rather than a {"projects":[...]} list
+
+- kind: ProjectCustomInboundFilter
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: ProjectEnvironment
+  skip: "no live run yet: made from the API description and tested on the fake API only"
+
+- kind: ProjectServiceHook
+  skip: "no live run yet: made from the API description and tested on the fake API only"

@@ -15,111 +15,200 @@ kind: ClusterRole
 metadata:
   name: sentry-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - alert.sentry.hfl.dev
-  - cron.sentry.hfl.dev
-  - dashboard.sentry.hfl.dev
-  - detector.sentry.hfl.dev
-  - external.sentry.hfl.dev
-  - integration.sentry.hfl.dev
-  - key.sentry.hfl.dev
-  - notification.sentry.hfl.dev
-  - organization.sentry.hfl.dev
-  - plugin.sentry.hfl.dev
-  - project.sentry.hfl.dev
-  - team.sentry.hfl.dev
+# BEGIN generated: kinds (hack/gen/rbac.py, from config/crds)
+- apiGroups: [alert.sentry.hfl.dev]
   resources:
   - alerts
+  - issuealerts
+  - metricalerts
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [alert.sentry.hfl.dev]
+  resources:
+  - alerts/status
+  - issuealerts/status
+  - metricalerts/status
+  verbs: [get, update, patch]
+- apiGroups: [alert.sentry.hfl.dev]
+  resources:
+  - alerts/finalizers
+  - issuealerts/finalizers
+  - metricalerts/finalizers
+  verbs: [update]
+- apiGroups: [cron.sentry.hfl.dev]
+  resources:
   - cronmonitors
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [cron.sentry.hfl.dev]
+  resources:
+  - cronmonitors/status
+  verbs: [get, update, patch]
+- apiGroups: [cron.sentry.hfl.dev]
+  resources:
+  - cronmonitors/finalizers
+  verbs: [update]
+- apiGroups: [dashboard.sentry.hfl.dev]
+  resources:
   - dashboards
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [dashboard.sentry.hfl.dev]
+  resources:
+  - dashboards/status
+  verbs: [get, update, patch]
+- apiGroups: [dashboard.sentry.hfl.dev]
+  resources:
+  - dashboards/finalizers
+  verbs: [update]
+- apiGroups: [detector.sentry.hfl.dev]
+  resources:
   - detectors
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [detector.sentry.hfl.dev]
+  resources:
+  - detectors/status
+  verbs: [get, update, patch]
+- apiGroups: [detector.sentry.hfl.dev]
+  resources:
+  - detectors/finalizers
+  verbs: [update]
+- apiGroups: [external.sentry.hfl.dev]
+  resources:
   - externalteams
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [external.sentry.hfl.dev]
+  resources:
+  - externalteams/status
+  verbs: [get, update, patch]
+- apiGroups: [external.sentry.hfl.dev]
+  resources:
+  - externalteams/finalizers
+  verbs: [update]
+- apiGroups: [integration.sentry.hfl.dev]
+  resources:
   - integrationopsgenies
   - integrationpagerduties
-  - issuealerts
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [integration.sentry.hfl.dev]
+  resources:
+  - integrationopsgenies/status
+  - integrationpagerduties/status
+  verbs: [get, update, patch]
+- apiGroups: [integration.sentry.hfl.dev]
+  resources:
+  - integrationopsgenies/finalizers
+  - integrationpagerduties/finalizers
+  verbs: [update]
+- apiGroups: [key.sentry.hfl.dev]
+  resources:
   - keys
-  - metricalerts
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [key.sentry.hfl.dev]
+  resources:
+  - keys/status
+  verbs: [get, update, patch]
+- apiGroups: [key.sentry.hfl.dev]
+  resources:
+  - keys/finalizers
+  verbs: [update]
+- apiGroups: [notification.sentry.hfl.dev]
+  resources:
   - notificationactions
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [notification.sentry.hfl.dev]
+  resources:
+  - notificationactions/status
+  verbs: [get, update, patch]
+- apiGroups: [notification.sentry.hfl.dev]
+  resources:
+  - notificationactions/finalizers
+  verbs: [update]
+- apiGroups: [organization.sentry.hfl.dev]
+  resources:
   - organizationauthtokens
   - organizationcodemappings
   - organizationmembers
   - organizationrepositories
   - organizations
-  - plugins
-  - projectcodeownersfiles
-  - projectinbounddatafilters
-  - projectownerships
-  - projects
-  - projectspikeprotections
-  - projectsymbolsources
-  - teammembers
-  - teams
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [organization.sentry.hfl.dev]
   resources:
-  - alerts/status
-  - cronmonitors/status
-  - dashboards/status
-  - detectors/status
-  - externalteams/status
-  - integrationopsgenies/status
-  - integrationpagerduties/status
-  - issuealerts/status
-  - keys/status
-  - metricalerts/status
-  - notificationactions/status
   - organizationauthtokens/status
   - organizationcodemappings/status
   - organizationmembers/status
   - organizationrepositories/status
   - organizations/status
-  - plugins/status
-  - projectcodeownersfiles/status
-  - projectinbounddatafilters/status
-  - projectownerships/status
-  - projects/status
-  - projectspikeprotections/status
-  - projectsymbolsources/status
-  - teammembers/status
-  - teams/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
+  verbs: [get, update, patch]
+- apiGroups: [organization.sentry.hfl.dev]
   resources:
-  - alerts/finalizers
-  - cronmonitors/finalizers
-  - dashboards/finalizers
-  - detectors/finalizers
-  - externalteams/finalizers
-  - integrationopsgenies/finalizers
-  - integrationpagerduties/finalizers
-  - issuealerts/finalizers
-  - keys/finalizers
-  - metricalerts/finalizers
-  - notificationactions/finalizers
   - organizationauthtokens/finalizers
   - organizationcodemappings/finalizers
   - organizationmembers/finalizers
   - organizationrepositories/finalizers
   - organizations/finalizers
+  verbs: [update]
+- apiGroups: [plugin.sentry.hfl.dev]
+  resources:
+  - plugins
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [plugin.sentry.hfl.dev]
+  resources:
+  - plugins/status
+  verbs: [get, update, patch]
+- apiGroups: [plugin.sentry.hfl.dev]
+  resources:
   - plugins/finalizers
+  verbs: [update]
+- apiGroups: [project.sentry.hfl.dev]
+  resources:
+  - projectcodeownersfiles
+  - projectcustominboundfilters
+  - projectenvironments
+  - projectinbounddatafilters
+  - projectownerships
+  - projects
+  - projectservicehooks
+  - projectspikeprotections
+  - projectsymbolsources
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [project.sentry.hfl.dev]
+  resources:
+  - projectcodeownersfiles/status
+  - projectcustominboundfilters/status
+  - projectenvironments/status
+  - projectinbounddatafilters/status
+  - projectownerships/status
+  - projects/status
+  - projectservicehooks/status
+  - projectspikeprotections/status
+  - projectsymbolsources/status
+  verbs: [get, update, patch]
+- apiGroups: [project.sentry.hfl.dev]
+  resources:
   - projectcodeownersfiles/finalizers
+  - projectcustominboundfilters/finalizers
+  - projectenvironments/finalizers
   - projectinbounddatafilters/finalizers
   - projectownerships/finalizers
   - projects/finalizers
+  - projectservicehooks/finalizers
   - projectspikeprotections/finalizers
   - projectsymbolsources/finalizers
+  verbs: [update]
+- apiGroups: [team.sentry.hfl.dev]
+  resources:
+  - teammembers
+  - teams
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [team.sentry.hfl.dev]
+  resources:
+  - teammembers/status
+  - teams/status
+  verbs: [get, update, patch]
+- apiGroups: [team.sentry.hfl.dev]
+  resources:
   - teammembers/finalizers
   - teams/finalizers
-  verbs:
-  - update
+  verbs: [update]
+# END generated: kinds
 - apiGroups:
   - core.sentry.hfl.dev
   resources:

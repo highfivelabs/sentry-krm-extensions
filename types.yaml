@@ -770,6 +770,114 @@ kinds:
     projects: []
     teamRole: example-teamRole
   readiness: live
+- kind: ProjectCustomInboundFilter
+  group: project.sentry.hfl.dev
+  version: v1alpha1
+  plural: projectcustominboundfilters
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/
+  read:
+    method: GET
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/
+  update:
+    method: PUT
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/
+  delete:
+    method: DELETE
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  - name: project_id_or_slug
+    field: projectIdOrSlug
+  id:
+    param: filter_id
+    from: id
+  terraform: []
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    projectIdOrSlug: example-project-id-or-slug
+    conditions:
+    - type: release
+      operator: lt
+      value:
+      - 2.0.0
+    dataType: error
+    name: Old releases
+    active: true
+  serverFields:
+    dateCreated: '2000-01-01T00:00:00Z'
+    dateUpdated: '2000-01-01T00:00:00Z'
+    legacyFilter: example-legacyFilter
+  readiness: fake
+- kind: ProjectEnvironment
+  group: project.sentry.hfl.dev
+  version: v1alpha1
+  plural: projectenvironments
+  shape: settings
+  read:
+    method: GET
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/environments/{environment}/
+  update:
+    method: PUT
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/environments/{environment}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  - name: project_id_or_slug
+    field: projectIdOrSlug
+  - name: environment
+    field: environment
+  terraform: []
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    projectIdOrSlug: example-project-id-or-slug
+    environment: example-environment
+    isHidden: true
+  serverFields:
+    name: example-name
+  readiness: fake
+- kind: ProjectServiceHook
+  group: project.sentry.hfl.dev
+  version: v1alpha1
+  plural: projectservicehooks
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/
+  read:
+    method: GET
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/
+  update:
+    method: PUT
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/
+  delete:
+    method: DELETE
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  - name: project_id_or_slug
+    field: projectIdOrSlug
+  id:
+    param: hook_id
+    from: id
+  terraform: []
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    projectIdOrSlug: example-project-id-or-slug
+    url: https://example.com/sentry-hook
+    events:
+    - event.alert
+  serverFields:
+    dateCreated: example-dateCreated
+    secret: example-secret
+    status: example-status
+  secretOutputs:
+  - secret
+  readiness: fake
 - kind: IssueAlert
   group: alert.sentry.hfl.dev
   version: v1alpha1

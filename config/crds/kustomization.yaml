@@ -19,9 +19,12 @@ resources:
 - organization.sentry.hfl.dev_organizations.yaml
 - plugin.sentry.hfl.dev_plugins.yaml
 - project.sentry.hfl.dev_projectcodeownersfiles.yaml
+- project.sentry.hfl.dev_projectcustominboundfilters.yaml
+- project.sentry.hfl.dev_projectenvironments.yaml
 - project.sentry.hfl.dev_projectinbounddatafilters.yaml
 - project.sentry.hfl.dev_projectownerships.yaml
 - project.sentry.hfl.dev_projects.yaml
+- project.sentry.hfl.dev_projectservicehooks.yaml
 - project.sentry.hfl.dev_projectspikeprotections.yaml
 - project.sentry.hfl.dev_projectsymbolsources.yaml
 - team.sentry.hfl.dev_teammembers.yaml
