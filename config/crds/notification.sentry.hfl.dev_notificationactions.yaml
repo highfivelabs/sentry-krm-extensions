@@ -52,61 +52,22 @@ spec:
                 type: string
                 description: Fills {organization_id_or_slug} in /organizations/{organization_id_or_slug}/notifications/actions/{action_id}/.
               trigger_type:
-                description: "Type of the trigger that causes the notification. The only supported trigger right now is: `spike-protection`."
                 type: string
               service_type:
-                description: 'Service that is used for sending the notification.
-
-                  - `email`
-
-                  - `slack`
-
-                  - `sentry_notification`
-
-                  - `pagerduty`
-
-                  - `opsgenie`
-
-                  '
                 type: string
               integration_id:
-                description: 'ID of the integration used as the notification service. See
-
-                  [List Integrations](https://docs.sentry.io/api/integrations/list-an-organizations-available-integrations/)
-
-                  to retrieve a full list of integrations.
-
-
-                  Required if **service_type** is `slack`, `pagerduty` or `opsgenie`.
-
-                  '
                 type: integer
               target_identifier:
-                description: 'ID of the notification target, like a Slack channel ID.
-
-
-                  Required if **service_type** is `slack` or `opsgenie`.
-
-                  '
                 type: string
               target_display:
-                description: 'Name of the notification target, like a Slack channel name.
-
-
-                  Required if **service_type** is `slack` or `opsgenie`.
-
-                  '
                 type: string
               projects:
-                description: List of project IDs or slugs that the Notification Action is created for.
                 type: array
                 items:
                   type: string
               sentry_app_id:
-                description: ID of the custom integration to notify, when the target is a Sentry app.
                 type: integer
               target_type:
-                description: How the notification target is addressed.
                 type: string
               connectionRef:
                 type: object
