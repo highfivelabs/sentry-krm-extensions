@@ -42,7 +42,7 @@ secret: it is not a spec field; `writeSecretRef` still writes the one Sentry ans
 Secret), and `sentry_project`'s inline inbound filters (use `ProjectInboundDataFilter`).
 
 **Readiness:** **9 kinds** are proven `live` against `sentry.io` (`TestEveryKindLive`);
-the remaining **16 kinds** are `fake` (proven against the fake API built from `types.yaml`
+the remaining **19 kinds** are `fake` (proven against the fake API built from `types.yaml`
 via `TestEveryKindOnFake`, skipped in `hack/live/live.yaml` where the test organization
 lacks integrations and member write access, uses newer Detectors/Workflows instead of legacy endpoints,
 or where read-back uses a different shape).
@@ -54,7 +54,9 @@ Sentry's OpenAPI spec ([getsentry/sentry-api-schema](https://github.com/getsentr
 FSL-1.1-Apache-2.0; fetched at build time, never committed here);
 [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s generator finds
 every resource the API exposes in a create/read/update/delete shape, keeps those that
-stand in for a Terraform resource in the gap list (`hack/gen/terraform-gaps.json`), and writes:
+stand in for a Terraform resource in the gap list (`hack/gen/terraform-gaps.json`) or are listed in `vendor.yaml`'s
+`overrides.apiKinds` because Terraform has none (`hack/gen/api-kinds.patch`
+adds that to the generator until it ships there, HFL-1640), and writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
