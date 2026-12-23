@@ -52,11 +52,9 @@ spec:
                 type: string
                 description: Fills {organization_id_or_slug} in /teams/{organization_id_or_slug}/{team_id_or_slug}/.
               slug:
-                description: "Uniquely identifies a team and is used for the interface. If not\n        provided, it is automatically generated from the name."
                 nullable: true
                 type: string
               name:
-                description: "**`[DEPRECATED]`** The name for the team. If not provided, it is\n        automatically generated from the slug"
                 nullable: true
                 type: string
               connectionRef:
