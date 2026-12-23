@@ -1,0 +1,89 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "project": "{{run}}",
+    "team": "{{run}}"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/",
+      "body": "{\"events\":[\"event.alert\"],\"url\":\"https://example.com/sentry-hook\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"dateCreated\":\"example-dateCreated\",\"events\":[\"event.alert\"],\"id\":270000014,\"secret\":\"{{redacted}}\",\"status\":\"example-status\",\"url\":\"https://example.com/sentry-hook\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"dateCreated\":\"example-dateCreated\",\"events\":[\"event.alert\"],\"id\":270000014,\"secret\":\"{{redacted}}\",\"status\":\"example-status\",\"url\":\"https://example.com/sentry-hook\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"dateCreated\":\"example-dateCreated\",\"events\":[\"event.alert\"],\"id\":270000014,\"secret\":\"{{redacted}}\",\"status\":\"example-status\",\"url\":\"https://example.com/sentry-hook\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "body": "{\"events\":[\"event.alert\"],\"url\":\"changed-url\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"dateCreated\":\"example-dateCreated\",\"events\":[\"event.alert\"],\"id\":270000014,\"secret\":\"{{redacted}}\",\"status\":\"example-status\",\"url\":\"changed-url\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"dateCreated\":\"example-dateCreated\",\"events\":[\"event.alert\"],\"id\":270000014,\"secret\":\"{{redacted}}\",\"status\":\"example-status\",\"url\":\"changed-url\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "body": "{\"url\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"dateCreated\":\"example-dateCreated\",\"events\":[\"event.alert\"],\"id\":270000014,\"secret\":\"{{redacted}}\",\"status\":\"example-status\",\"url\":\"hfl-live-drift\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"dateCreated\":\"example-dateCreated\",\"events\":[\"event.alert\"],\"id\":270000014,\"secret\":\"{{redacted}}\",\"status\":\"example-status\",\"url\":\"hfl-live-drift\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "body": "{\"events\":[\"event.alert\"],\"url\":\"changed-url\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"dateCreated\":\"example-dateCreated\",\"events\":[\"event.alert\"],\"id\":270000014,\"secret\":\"{{redacted}}\",\"status\":\"example-status\",\"url\":\"changed-url\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"dateCreated\":\"example-dateCreated\",\"events\":[\"event.alert\"],\"id\":270000014,\"secret\":\"{{redacted}}\",\"status\":\"example-status\",\"url\":\"changed-url\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/hooks/270000014/",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

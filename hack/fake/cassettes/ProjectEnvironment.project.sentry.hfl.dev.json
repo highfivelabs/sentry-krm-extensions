@@ -1,0 +1,47 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "project": "{{run}}",
+    "team": "{{run}}"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/environments/example-environment/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"example-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/environments/example-environment/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"name\":\"example-name\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/environments/example-environment/",
+      "body": "{\"isHidden\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"isHidden\":true,\"name\":\"example-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/environments/example-environment/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"isHidden\":true,\"name\":\"example-name\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/projects/example-organization-id-or-slug/example-project-id-or-slug/environments/example-environment/",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"isHidden\":true,\"name\":\"example-name\"}\n"
+    }
+  ]
+}

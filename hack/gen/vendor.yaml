@@ -32,6 +32,15 @@ overrides:
     sentry_external_team: /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/{external_team_id}/
     sentry_organization_auth_token: /organizations/{organization_id_or_slug}/org-auth-tokens/{token_id}/
     sentry_project_codeowners: /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/
+  # Kinds for API resources Terraform has no resource for (api-kinds.patch).
+  apiKinds:
+    /projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/: ProjectCustomInboundFilter
+    /projects/{organization_id_or_slug}/{project_id_or_slug}/environments/{environment}/: ProjectEnvironment
+    /projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/: ProjectServiceHook
+  apiSamples:
+    /projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/: {name: Old releases, active: true, dataType: error, conditions: [{type: release, operator: lt, value: ["2.0.0"]}]}
+    /projects/{organization_id_or_slug}/{project_id_or_slug}/environments/{environment}/: {isHidden: true}
+    /projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/: {url: "https://example.com/sentry-hook", events: [event.alert]}
   kindNames:
     /organizations/{organization_id_or_slug}/: Organization
     # "ProjectCodeowners" has no usable plural: one object is one CODEOWNERS file.

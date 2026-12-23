@@ -18,10 +18,10 @@ organizations,/organizations/{organization_id_or_slug}/scim/v2/Users/{member_id}
 organizations,/organizations/{organization_id_or_slug}/workflows/{workflow_id}/,crud,sentry_alert,,Alert
 projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/,crud,sentry_project,,Project
 projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/,crud,sentry_project_codeowners,,ProjectCodeownersFile
-projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/,crud,,,
+projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/,crud,,,ProjectCustomInboundFilter
 projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/environments/,settings,,,
-projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/environments/{environment}/,settings,,,
-projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/,crud,,,
+projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/environments/{environment}/,settings,,,ProjectEnvironment
+projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/,crud,,,ProjectServiceHook
 projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/issues/,upsert,,,
 projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/keys/{key_id}/,crud,sentry_key,,Key
 projects,/projects/{organization_id_or_slug}/{project_id_or_slug}/monitors/{monitor_id_or_slug}/,upsert,,,
