@@ -1,0 +1,37 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "project": "{{run}}",
+    "team": "{{run}}"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/organizations/example-organization-id-or-slug/releases/",
+      "body": "{\"projects\":[\"example-project\"],\"version\":\"my-app@1.2.3+4\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"adoptionStages\":{},\"authors\":[],\"commitCount\":1,\"currentProjectMeta\":{},\"data\":{},\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateStarted\":\"2000-01-01T00:00:00Z\",\"deployCount\":1,\"firstEvent\":\"2000-01-01T00:00:00Z\",\"id\":1,\"lastCommit\":{\"dateCreated\":\"example-dateCreated\",\"id\":\"example-id\",\"message\":\"example-message\",\"pullRequest\":{\"author\":\"example-author\",\"dateCreated\":\"example-dateCreated\",\"externalUrl\":\"example-externalUrl\",\"id\":\"example-id\",\"mergedAt\":\"example-mergedAt\",\"message\":\"example-message\",\"repository\":{\"dateCreated\":\"example-dateCreated\",\"id\":\"example-id\",\"name\":\"example-name\"},\"status\":\"merged\",\"title\":\"example-title\"},\"suspectCommitType\":\"example-suspectCommitType\"},\"lastDeploy\":{\"dateFinished\":\"example-dateFinished\",\"environment\":\"example-environment\",\"id\":\"example-id\",\"name\":\"example-name\"},\"lastEvent\":\"2000-01-01T00:00:00Z\",\"newGroups\":1,\"shortVersion\":\"example-shortVersion\",\"userAgent\":\"example-userAgent\",\"version\":\"my-app@1.2.3+4\",\"versionInfo\":{\"buildHash\":\"example-buildHash\",\"package\":\"example-package\",\"version\":{\"raw\":\"example-raw\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-organization-id-or-slug/releases/my-app@1.2.3+4/",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"adoptionStages\":{},\"authors\":[],\"commitCount\":1,\"currentProjectMeta\":{},\"data\":{},\"dateCreated\":\"2000-01-01T00:00:00Z\",\"dateStarted\":\"2000-01-01T00:00:00Z\",\"deployCount\":1,\"firstEvent\":\"2000-01-01T00:00:00Z\",\"id\":1,\"lastCommit\":{\"dateCreated\":\"example-dateCreated\",\"id\":\"example-id\",\"message\":\"example-message\",\"pullRequest\":{\"author\":\"example-author\",\"dateCreated\":\"example-dateCreated\",\"externalUrl\":\"example-externalUrl\",\"id\":\"example-id\",\"mergedAt\":\"example-mergedAt\",\"message\":\"example-message\",\"repository\":{\"dateCreated\":\"example-dateCreated\",\"id\":\"example-id\",\"name\":\"example-name\"},\"status\":\"merged\",\"title\":\"example-title\"},\"suspectCommitType\":\"example-suspectCommitType\"},\"lastDeploy\":{\"dateFinished\":\"example-dateFinished\",\"environment\":\"example-environment\",\"id\":\"example-id\",\"name\":\"example-name\"},\"lastEvent\":\"2000-01-01T00:00:00Z\",\"newGroups\":1,\"shortVersion\":\"example-shortVersion\",\"userAgent\":\"example-userAgent\",\"version\":\"my-app@1.2.3+4\",\"versionInfo\":{\"buildHash\":\"example-buildHash\",\"package\":\"example-package\",\"version\":{\"raw\":\"example-raw\"}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organizations/example-organization-id-or-slug/releases/my-app@1.2.3+4/",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organizations/example-organization-id-or-slug/releases/my-app@1.2.3+4/",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

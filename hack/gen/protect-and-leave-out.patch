@@ -1,0 +1,26 @@
+--- a/krmgen.py
++++ b/krmgen.py
+@@ -1569,6 +1569,10 @@
+                             rp_["x-hfl-default"] = rp_["enum"][0]  # the constant `type`: default it
+                         body["properties"][rk] = rp_
+                 ref_id = True
++        for f in (ov.get("leaveOut") or {}).get(item) or ():
++            # A credential inside a list, which secretRefs cannot fill: not a
++            # spec field, so it is never held in plain text.
++            body = drop_field(sp, body, f, item)
+         if item in server_named:
+             # The server names it (Grafana's time intervals: a create naming
+             # one is refused, 400 "metadata.name should be empty"): the field
+@@ -1950,6 +1954,12 @@
+                 sys.exit(f"overrides.forget: {item} has a delete")
+             desc["forget"] = str(ov["forget"][item])
+             forget_used.add(item)
++        if item in (ov.get("protect") or {}):
++            # What deleting it loses: deleted only with
++            # krm.hfl.dev/deletion-policy: delete (descriptor Kind.Protect).
++            if "delete" not in desc:
++                sys.exit(f"overrides.protect: {item} has no delete")
++            desc["protect"] = str(ov["protect"][item])
+         if item in carry or item in server_named:
+             # Fields an update (or delete) sends as a read just answered them:
+             # overrides.carry (a resourceVersion, a blob sha), and the name the

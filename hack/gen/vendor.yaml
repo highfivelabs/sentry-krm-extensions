@@ -37,10 +37,26 @@ overrides:
     /projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/: ProjectCustomInboundFilter
     /projects/{organization_id_or_slug}/{project_id_or_slug}/environments/{environment}/: ProjectEnvironment
     /projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/: ProjectServiceHook
+    /organizations/{organization_id_or_slug}/discover/saved/{query_id}/: DiscoverSavedQuery
+    /organizations/{organization_id_or_slug}/releases/{version}/: OrganizationRelease
+    /sentry-apps/{sentry_app_id_or_slug}/: IntegrationSentryApp
   apiSamples:
     /projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/: {name: Old releases, active: true, dataType: error, conditions: [{type: release, operator: lt, value: ["2.0.0"]}]}
     /projects/{organization_id_or_slug}/{project_id_or_slug}/environments/{environment}/: {isHidden: true}
     /projects/{organization_id_or_slug}/{project_id_or_slug}/hooks/{hook_id}/: {url: "https://example.com/sentry-hook", events: [event.alert]}
+    /organizations/{organization_id_or_slug}/discover/saved/{query_id}/: {name: Errors by release, queryDataset: error-events, fields: [release, "count()"], query: "level:error", range: 14d}
+    /organizations/{organization_id_or_slug}/releases/{version}/: {version: "my-app@1.2.3+4", projects: [example-project]}
+    /sentry-apps/{sentry_app_id_or_slug}/: {name: Example integration, scopes: ["event:read"], webhookUrl: "https://example.com/sentry-webhook"}
+  # A custom integration has no create here: without its delete it is a
+  # settings kind, which changes one that exists and never deletes it.
+  excludeOperationIdPrefixes: [deleteSentryApp]
+  # A create for a version CI already released answers that release, so the
+  # object may not have made what a delete would remove.
+  protect:
+    /organizations/{organization_id_or_slug}/releases/{version}/: the release and its files, which may have been made by CI before this object
+  # A release's projects and owner are taken only by the create.
+  createOnly:
+    /organizations/{organization_id_or_slug}/releases/{version}/: [version, projects, owner]
   kindNames:
     /organizations/{organization_id_or_slug}/: Organization
     # "ProjectCodeowners" has no usable plural: one object is one CODEOWNERS file.
@@ -72,7 +88,15 @@ overrides:
   # A deleted cron monitor still reads by its ID until a deletion task runs
   # (more than ten minutes on the live run); its slug is freed at once.
   idFrom:
+    /organizations/{organization_id_or_slug}/releases/{version}/: version
     /organizations/{organization_id_or_slug}/monitors/{monitor_id_or_slug}/: slug
+  # The client secret reads back masked: copying it to a Secret would put the
+  # mask over a real value.
+  secretOutputs:
+    /sentry-apps/{sentry_app_id_or_slug}/: []
+  # Header values can be credentials, and secretRefs cannot fill a list.
+  leaveOut:
+    /sentry-apps/{sentry_app_id_or_slug}/: [webhookHeaders]
   # A cron monitor takes its project's slug and reads back the project object.
   compare:
     /organizations/{organization_id_or_slug}/monitors/{monitor_id_or_slug}/: {project: slugObject}
@@ -81,6 +105,27 @@ overrides:
   writeOnly:
     /organizations/{organization_id_or_slug}/detectors/{detector_id}/:
     - dataSources
+    # limit is written as a number and described as read back as a string.
+    # createdBy is only read: the creator's email address and account details,
+    # kept out of status.
+    /organizations/{organization_id_or_slug}/discover/saved/{query_id}/:
+    - createdBy
+    - limit
+    # projects is read back as objects, owner as an object; commits, refs and
+    # headCommits are not read back.
+    /organizations/{organization_id_or_slug}/releases/{version}/:
+    - commits
+    - headCommits
+    - owner
+    - projects
+    - refs
+    # The client secret and the header values are masked on a read; neither
+    # belongs in status. schema is written as an object and described as read
+    # back as a string.
+    /sentry-apps/{sentry_app_id_or_slug}/:
+    - clientSecret
+    - schema
+    - webhookHeaders
   # The spec's organization response leaves these out, but a read returns
   # them (found on the live run); only apdexThreshold, avatarType and
   # cancelDeletion are never read back.
