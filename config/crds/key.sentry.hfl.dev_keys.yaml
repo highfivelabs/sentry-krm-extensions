@@ -73,6 +73,26 @@ spec:
                 - profiling
                 - tempest
                 - demo
+              isActive:
+                type: boolean
+              browserSdkVersion:
+                type: string
+                enum:
+                - latest
+                - 7.x
+              dynamicSdkLoaderOptions:
+                type: object
+                properties:
+                  hasReplay:
+                    type: boolean
+                  hasPerformance:
+                    type: boolean
+                  hasDebug:
+                    type: boolean
+                  hasFeedback:
+                    type: boolean
+                  hasLogsAndMetrics:
+                    type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

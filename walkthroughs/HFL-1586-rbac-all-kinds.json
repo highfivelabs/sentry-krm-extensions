@@ -1,0 +1,29 @@
+{
+  "summary": "The manager's ClusterRole now grants all 21 kinds in the install bundle. It granted only the 10 generated ones, so objects of the other 11 were never reconciled on an installed cluster. A test keeps the two lists together.",
+  "primer": {
+    "question": "Can every kind the bundle installs be reconciled by the manager it installs?",
+    "use_cases": [
+      {
+        "name": "A team applies an issue alert",
+        "teams": ["Deploying team"],
+        "resources": ["IssueAlert"],
+        "decided": ["The manager may watch and update every installed kind"],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Grant the manager every installed kind, checked by a test",
+      "rationale": "The ClusterRole is written by hand, and the hand-written kinds were added to the bundle without their grants.",
+      "example": "Someone applies an IssueAlert. Before, the manager is refused the list and watch, and the object never gets a status. After, the manager creates the rule in Sentry.",
+      "eli5": "The worker had no key to 11 of the rooms. Now it does, and a check fails if a new room is added without a key."
+    }
+  ],
+  "risks": [
+    "Permissions: the manager gains get, list, watch, update and patch on 11 more of this repository's own custom resources, with their status and finalizers.",
+    "Secrets: no change. The manager already has get, create and update on Secrets by name.",
+    "Upgrade: objects of the 11 kinds that already exist start being reconciled, and are created in Sentry."
+  ],
+  "questions": []
+}

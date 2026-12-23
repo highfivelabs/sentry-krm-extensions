@@ -16,24 +16,43 @@ metadata:
   name: sentry-krm-extensions-manager
 rules:
 - apiGroups: &id001
+  - alert.sentry.hfl.dev
   - cron.sentry.hfl.dev
   - dashboard.sentry.hfl.dev
   - detector.sentry.hfl.dev
+  - external.sentry.hfl.dev
+  - integration.sentry.hfl.dev
   - key.sentry.hfl.dev
   - notification.sentry.hfl.dev
   - organization.sentry.hfl.dev
+  - plugin.sentry.hfl.dev
   - project.sentry.hfl.dev
   - team.sentry.hfl.dev
   resources:
+  - alerts
   - cronmonitors
   - dashboards
   - detectors
+  - externalteams
+  - integrationopsgenies
+  - integrationpagerduties
+  - issuealerts
   - keys
+  - metricalerts
   - notificationactions
+  - organizationauthtokens
+  - organizationcodemappings
   - organizationmembers
+  - organizationrepositories
   - organizations
+  - plugins
+  - projectcodeownersfiles
+  - projectinbounddatafilters
   - projectownerships
   - projects
+  - projectspikeprotections
+  - projectsymbolsources
+  - teammembers
   - teams
   verbs:
   - get
@@ -43,15 +62,30 @@ rules:
   - patch
 - apiGroups: *id001
   resources:
+  - alerts/status
   - cronmonitors/status
   - dashboards/status
   - detectors/status
+  - externalteams/status
+  - integrationopsgenies/status
+  - integrationpagerduties/status
+  - issuealerts/status
   - keys/status
+  - metricalerts/status
   - notificationactions/status
+  - organizationauthtokens/status
+  - organizationcodemappings/status
   - organizationmembers/status
+  - organizationrepositories/status
   - organizations/status
+  - plugins/status
+  - projectcodeownersfiles/status
+  - projectinbounddatafilters/status
   - projectownerships/status
   - projects/status
+  - projectspikeprotections/status
+  - projectsymbolsources/status
+  - teammembers/status
   - teams/status
   verbs:
   - get
@@ -59,15 +93,30 @@ rules:
   - patch
 - apiGroups: *id001
   resources:
+  - alerts/finalizers
   - cronmonitors/finalizers
   - dashboards/finalizers
   - detectors/finalizers
+  - externalteams/finalizers
+  - integrationopsgenies/finalizers
+  - integrationpagerduties/finalizers
+  - issuealerts/finalizers
   - keys/finalizers
+  - metricalerts/finalizers
   - notificationactions/finalizers
+  - organizationauthtokens/finalizers
+  - organizationcodemappings/finalizers
   - organizationmembers/finalizers
+  - organizationrepositories/finalizers
   - organizations/finalizers
+  - plugins/finalizers
+  - projectcodeownersfiles/finalizers
+  - projectinbounddatafilters/finalizers
   - projectownerships/finalizers
   - projects/finalizers
+  - projectspikeprotections/finalizers
+  - projectsymbolsources/finalizers
+  - teammembers/finalizers
   - teams/finalizers
   verbs:
   - update

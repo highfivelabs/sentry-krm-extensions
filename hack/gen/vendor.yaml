@@ -16,17 +16,50 @@ specs:
 - file: specs/sentry.json
   url: https://raw.githubusercontent.com/getsentry/sentry-api-schema/d8e95f7f3c95b8aa5f60983f6f2239b71ac529d6/openapi-derefed.json
 trailingSlash: true
+# Items whose update takes fields their create does not (updatefields.py).
+updateFields:
+- /projects/{organization_id_or_slug}/{project_id_or_slug}/
+- /projects/{organization_id_or_slug}/{project_id_or_slug}/keys/{key_id}/
 overrides:
   map:
+    # Sentry's alerts are workflows; the legacy metric alert rules are MetricAlert.
+    sentry_alert: /organizations/{organization_id_or_slug}/workflows/{workflow_id}/
     sentry_cron_monitor: /organizations/{organization_id_or_slug}/monitors/{monitor_id_or_slug}/
     sentry_uptime_monitor: /organizations/{organization_id_or_slug}/detectors/{detector_id}/
     sentry_metric_monitor: /organizations/{organization_id_or_slug}/detectors/{detector_id}/
+    # The organization's data scrubbing settings are fields of Organization.
+    sentry_organization_data_scrubbing: /organizations/{organization_id_or_slug}/
+    sentry_external_team: /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/{external_team_id}/
+    sentry_organization_auth_token: /organizations/{organization_id_or_slug}/org-auth-tokens/{token_id}/
+    sentry_project_codeowners: /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/
   kindNames:
+    /organizations/{organization_id_or_slug}/: Organization
+    # "ProjectCodeowners" has no usable plural: one object is one CODEOWNERS file.
+    /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/: ProjectCodeownersFile
     /organizations/{organization_id_or_slug}/detectors/{detector_id}/: Detector
   creates:
+    /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/{external_team_id}/: /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/
     /teams/{organization_id_or_slug}/{team_id_or_slug}/: /organizations/{organization_id_or_slug}/teams/
     /projects/{organization_id_or_slug}/{project_id_or_slug}/: /teams/{organization_id_or_slug}/{team_id_or_slug}/projects/
     /organizations/{organization_id_or_slug}/detectors/{detector_id}/: /organizations/{organization_id_or_slug}/projects/{project_id_or_slug}/detectors/
+  # An external team link is never got by itself: the team lists them when
+  # asked to expand them.
+  readFrom:
+    /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/{external_team_id}/:
+      path: /teams/{organization_id_or_slug}/{team_id_or_slug}/
+      field: id
+      list: externalTeams
+  readQuery:
+    /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/{external_team_id}/: {expand: externalTeams}
+  # Organization auth tokens are listed, not got.
+  listReads:
+    /organizations/{organization_id_or_slug}/org-auth-tokens/:
+      field: id
+  # A workflow takes detector IDs as integers or strings and reads back strings
+  # (the Terraform provider sends strings); as integers they would always differ.
+  extraFields:
+    /organizations/{organization_id_or_slug}/workflows/{workflow_id}/:
+      detectorIds: {type: array, items: {type: string}}
   # A deleted cron monitor still reads by its ID until a deletion task runs
   # (more than ten minutes on the live run); its slug is freed at once.
   idFrom:

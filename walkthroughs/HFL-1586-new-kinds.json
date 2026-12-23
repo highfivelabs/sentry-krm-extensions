@@ -1,0 +1,36 @@
+{
+  "summary": "Tracks the jianyuan/sentry provider at 0.19.0. Three new kinds (ExternalTeam, OrganizationAuthToken, ProjectCodeownersFile), and Organization now also stands in for the data scrubbing resource.",
+  "primer": {
+    "question": "Can everything the provider manages today be managed from Kubernetes?",
+    "use_cases": [
+      {
+        "name": "A team moves its Sentry configuration off Terraform",
+        "teams": ["Deploying team"],
+        "resources": ["ExternalTeam", "OrganizationAuthToken", "ProjectCodeownersFile", "Organization"],
+        "decided": ["Each of the provider's 28 resources has a kind", "A token is written only to a Secret the object names"],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "One kind per Sentry object: data scrubbing stays on Organization",
+      "rationale": "The data scrubbing resource writes fields of the organization itself. A second kind on the same object would let two objects overwrite each other.",
+      "example": "Someone moving sentry_organization_data_scrubbing sets dataScrubber and sensitiveFields on their Organization object.",
+      "eli5": "One light switch, not two wired to the same lamp."
+    },
+    {
+      "title": "An auth token goes to a Secret and nowhere else",
+      "rationale": "Sentry answers the token only at create. It is never kept in the object's status.",
+      "example": "Someone creates an OrganizationAuthToken with writeSecretRef.name ci-token. The Secret ci-token appears with the key token; deleting the object deletes the token in Sentry and the Secret it owns.",
+      "eli5": "The key is shown once, so we put it straight into a locked drawer."
+    }
+  ],
+  "risks": [
+    "Permissions: the manager's ClusterRole now covers the external.sentry.hfl.dev group and the three new kinds. No new verbs.",
+    "Secrets: the manager writes a token it creates into the Secret named by writeSecretRef, and never overwrites a Secret it does not own.",
+    "Anyone who may create an OrganizationAuthToken object in a namespace with a Connection can mint a token with the scopes they ask for, within what the Connection's token may do. Restrict that kind with RBAC.",
+    "Not proven against the real API: the new kinds are tested against the fake only."
+  ],
+  "questions": []
+}

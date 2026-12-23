@@ -5,6 +5,42 @@ connection:
   version: v1alpha1
   kind: Connection
 kinds:
+- kind: Alert
+  group: alert.sentry.hfl.dev
+  version: v1alpha1
+  plural: alerts
+  shape: crud
+  create:
+    method: POST
+    path: /organizations/{organization_id_or_slug}/workflows/
+  read:
+    method: GET
+    path: /organizations/{organization_id_or_slug}/workflows/{workflow_id}/
+  update:
+    method: PUT
+    path: /organizations/{organization_id_or_slug}/workflows/{workflow_id}/
+  delete:
+    method: DELETE
+    path: /organizations/{organization_id_or_slug}/workflows/{workflow_id}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  id:
+    param: workflow_id
+    from: id
+  terraform:
+  - sentry_alert
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    name: example-name
+  serverFields:
+    createdBy: example-createdBy
+    dateCreated: '2000-01-01T00:00:00Z'
+    dateUpdated: '2000-01-01T00:00:00Z'
+    lastTriggered: '2000-01-01T00:00:00Z'
+    organizationId: example-organizationId
+    type: example-type
+  readiness: fake
 - kind: CronMonitor
   group: cron.sentry.hfl.dev
   version: v1alpha1
@@ -103,6 +139,58 @@ kinds:
     prebuiltId: 1
     queryPriority: example-queryPriority
   readiness: live
+- kind: ExternalTeam
+  group: external.sentry.hfl.dev
+  version: v1alpha1
+  plural: externalteams
+  shape: crud
+  create:
+    method: POST
+    path: /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/
+  read:
+    method: GET
+    path: /teams/{organization_id_or_slug}/{team_id_or_slug}/
+    find:
+      list: externalTeams
+      field: id
+      param: external_team_id
+    query:
+      expand: externalTeams
+  update:
+    method: PUT
+    path: /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/{external_team_id}/
+  delete:
+    method: DELETE
+    path: /teams/{organization_id_or_slug}/{team_id_or_slug}/external-teams/{external_team_id}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  - name: team_id_or_slug
+    field: teamIdOrSlug
+  id:
+    param: external_team_id
+    from: id
+  writeOnly:
+  - external_id
+  - external_name
+  - integration_id
+  - team_id
+  terraform:
+  - sentry_external_team
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    teamIdOrSlug: example-team-id-or-slug
+    external_name: example-external-name
+    integration_id: 1
+    provider: github
+    team_id: 1
+  serverFields:
+    externalId: example-externalId
+    externalName: example-externalName
+    integrationId: example-integrationId
+    teamId: example-teamId
+    userId: example-userId
+  readiness: fake
 - kind: Key
   group: key.sentry.hfl.dev
   version: v1alpha1
@@ -137,7 +225,6 @@ kinds:
   serverFields:
     browserSdk:
       choices: []
-    browserSdkVersion: example-browserSdkVersion
     dateCreated: '2000-01-01T00:00:00Z'
     dsn:
       cdn: example-cdn
@@ -153,13 +240,6 @@ kinds:
       secret: example-secret
       security: example-security
       unreal: example-unreal
-    dynamicSdkLoaderOptions:
-      hasDebug: true
-      hasFeedback: true
-      hasLogsAndMetrics: true
-      hasPerformance: true
-      hasReplay: true
-    isActive: true
     label: example-label
     projectId: 1
     public: example-public
@@ -296,6 +376,7 @@ kinds:
   - cancelDeletion
   terraform:
   - sentry_organization
+  - sentry_organization_data_scrubbing
   sample:
     organizationIdOrSlug: example-organization-id-or-slug
     slug: example-slug
@@ -316,6 +397,43 @@ kinds:
       id: example-id
       name: example-name
   readiness: live
+- kind: OrganizationAuthToken
+  group: organization.sentry.hfl.dev
+  version: v1alpha1
+  plural: organizationauthtokens
+  shape: crud
+  create:
+    method: POST
+    path: /organizations/{organization_id_or_slug}/org-auth-tokens/
+  read:
+    method: GET
+    path: /organizations/{organization_id_or_slug}/org-auth-tokens/
+    find:
+      field: id
+      param: token_id
+  delete:
+    method: DELETE
+    path: /organizations/{organization_id_or_slug}/org-auth-tokens/{token_id}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  id:
+    param: token_id
+    from: id
+  terraform:
+  - sentry_organization_auth_token
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    name: example-name
+  serverFields:
+    dateCreated: '2000-01-01T00:00:00Z'
+    dateLastUsed: '2000-01-01T00:00:00Z'
+    projectLastUsedId: example-projectLastUsedId
+    token: example-token
+    tokenLastCharacters: example-tokenLastCharacters
+  secretOutputs:
+  - token
+  readiness: fake
 - kind: OrganizationMember
   group: organization.sentry.hfl.dev
   version: v1alpha1
@@ -421,28 +539,13 @@ kinds:
     name: example-name
   serverFields:
     access: []
-    allowedDomains: []
-    autofixAutomationTuning: example-autofixAutomationTuning
     avatar: {}
-    builtinSymbolSources: []
     color: example-color
-    dataScrubber: true
-    dataScrubberDefaults: true
     dateCreated: '2000-01-01T00:00:00Z'
-    debugFilesRole: example-debugFilesRole
-    defaultEnvironment: example-defaultEnvironment
     derivedGroupingEnhancements: example-derivedGroupingEnhancements
-    digestsMaxDelay: 1
-    digestsMinDelay: 1
-    dynamicSamplingBiases: []
-    enableAutoReleaseCreation: true
-    enableNativeSourceServerMapping: true
     features: []
-    fingerprintingRules: example-fingerprintingRules
     firstEvent: '2000-01-01T00:00:00Z'
     firstTransactionEvent: true
-    groupingConfig: example-groupingConfig
-    groupingEnhancements: example-groupingEnhancements
     hasAccess: true
     hasFeedbacks: true
     hasFlags: true
@@ -464,12 +567,9 @@ kinds:
     hasReplays: true
     hasSessions: true
     hasTraceMetrics: true
-    highlightContext: {}
     highlightPreset:
       context: {}
       tags: []
-    highlightTags: []
-    isBookmarked: true
     isDynamicallySampled: true
     isInternal: true
     isMember: true
@@ -497,40 +597,90 @@ kinds:
         name: example-name
     platforms: []
     processingIssues: 1
-    relayPiiConfig: example-relayPiiConfig
-    resolveAge: 1
-    safeFields: []
-    scmSourceContextEnabled: true
-    scrapeJavaScript: true
-    scrubIPAddresses: true
-    secondaryGroupingConfig: example-secondaryGroupingConfig
-    secondaryGroupingExpiry: 1
     securityToken: example-securityToken
-    securityTokenHeader: example-securityTokenHeader
     seerNightshiftTweaks: example-seerNightshiftTweaks
-    seerScannerAutomation: true
-    sensitiveFields: []
     sessionStats:
       currentCrashFreeRate: 1
       hasHealthData: true
       previousCrashFreeRate: 1
     stats: example-stats
     status: example-status
-    storeCrashReports: 1
-    subjectPrefix: example-subjectPrefix
-    subjectTemplate: example-subjectTemplate
-    symbolSources: example-symbolSources
     team:
       id: example-id
       name: example-name
       slug: example-slug
     teams: []
-    tempestFetchScreenshots: true
     transactionStats: []
-    verifySSL: true
   secretOutputs:
   - securityToken
   readiness: live
+- kind: ProjectCodeownersFile
+  group: project.sentry.hfl.dev
+  version: v1alpha1
+  plural: projectcodeownersfiles
+  shape: crud
+  create:
+    method: POST
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/
+  read:
+    method: GET
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/
+  update:
+    method: PUT
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/
+  delete:
+    method: DELETE
+    path: /projects/{organization_id_or_slug}/{project_id_or_slug}/codeowners/{codeowners_id}/
+  params:
+  - name: organization_id_or_slug
+    field: organizationIdOrSlug
+  - name: project_id_or_slug
+    field: projectIdOrSlug
+  id:
+    param: codeowners_id
+    from: id
+  terraform:
+  - sentry_project_codeowners
+  sample:
+    organizationIdOrSlug: example-organization-id-or-slug
+    projectIdOrSlug: example-project-id-or-slug
+    codeMappingId: example-codeMappingId
+    raw: example-raw
+  serverFields:
+    codeMapping:
+      automaticallyGenerated: true
+      defaultBranch: example-defaultBranch
+      hasCodeOwner: true
+      id: example-id
+      integrationId: example-integrationId
+      projectId: example-projectId
+      projectSlug: example-projectSlug
+      provider:
+        aspects: {}
+        canAdd: true
+        canDisable: true
+        features: []
+        key: example-key
+        name: example-name
+        slug: example-slug
+      repoId: example-repoId
+      repoName: example-repoName
+      sourceRoot: example-sourceRoot
+      stackRoot: example-stackRoot
+    codeOwnersUrl: example-codeOwnersUrl
+    dateCreated: '2000-01-01T00:00:00Z'
+    dateSynced: '2000-01-01T00:00:00Z'
+    dateUpdated: '2000-01-01T00:00:00Z'
+    errors:
+      missing_external_teams: []
+      missing_external_users: []
+      missing_user_emails: []
+      teams_without_access: []
+      users_without_access: []
+    ownershipSyntax: example-ownershipSyntax
+    provider: example-provider
+    schema: example-schema
+  readiness: fake
 - kind: ProjectOwnership
   group: project.sentry.hfl.dev
   version: v1alpha1
@@ -683,7 +833,6 @@ kinds:
     from: id
   terraform:
   - sentry_metric_alert
-  - sentry_alert
   sample:
     organizationIdOrSlug: example-organization-id-or-slug
     name: example-metric-alert

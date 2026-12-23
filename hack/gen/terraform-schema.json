@@ -1,7 +1,7 @@
 {
  "provider": "jianyuan/sentry",
  "resources": {},
- "source": "terraform providers schema -json (terraform 1.17.2); descriptions it lacks from https://registry.terraform.io/providers/jianyuan/sentry/0.15.8/docs",
- "terraform": "1.17.2",
- "version": "0.15.8"
+ "source": "terraform providers schema -json (terraform 1.13.11); facts only (no descriptions: the provider is MPL-2.0)",
+ "terraform": "1.13.11",
+ "version": "0.19.0"
 }
