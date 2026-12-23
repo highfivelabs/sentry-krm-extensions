@@ -93,10 +93,6 @@ spec:
                 type: array
                 items:
                   type: string
-              webhookHeaders:
-                type: array
-                items:
-                  type: string
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

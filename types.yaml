@@ -794,6 +794,7 @@ kinds:
     param: query_id
     from: id
   writeOnly:
+  - createdBy
   - groupby
   - limit
   - rollup
@@ -888,6 +889,7 @@ kinds:
     status: unpublished
     uuid: 00000000-0000-0000-0000-000000000000
     webhookEvents: []
+    webhookHeaders: []
   readiness: fake
 - kind: OrganizationRelease
   group: organization.sentry.hfl.dev

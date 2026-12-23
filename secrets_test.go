@@ -76,3 +76,31 @@ func TestSentryAppKeepsSecretsOutOfStatus(t *testing.T) {
 	}
 	t.Error("types.yaml has no IntegrationSentryApp")
 }
+
+// A custom integration's webhook headers can hold credentials, which a spec
+// field would keep in plain text; a saved query's creator is a person's
+// account details, which status must not copy.
+func TestSentryAppHeadersAndQueryCreatorStayOut(t *testing.T) {
+	raw, err := os.ReadFile("config/crds/integration.sentry.hfl.dev_integrationsentryapps.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(raw), "webhookHeaders:") {
+		t.Error("IntegrationSentryApp's CRD has a webhookHeaders field")
+	}
+	f, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range [][2]string{{"IntegrationSentryApp", "webhookHeaders"}, {"IntegrationSentryApp", "clientSecret"}, {"DiscoverSavedQuery", "createdBy"}} {
+		found := false
+		for i := range f.Kinds {
+			if f.Kinds[i].Kind == want[0] {
+				found = f.Kinds[i].IsWriteOnly(want[1])
+			}
+		}
+		if !found {
+			t.Errorf("%s: %s is not write-only, so status would copy it", want[0], want[1])
+		}
+	}
+}

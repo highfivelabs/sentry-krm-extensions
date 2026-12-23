@@ -37,8 +37,8 @@ Besides `ProjectCustomInboundFilter`, `ProjectEnvironment` and `ProjectServiceHo
 object that names a release CI made takes it over and changes it. Deleting the object
 therefore deletes nothing until you choose: annotate it
 `krm.hfl.dev/deletion-policy: delete` to delete the release and its files in Sentry, or
-`abandon` to keep them. `version`,
-`projects` and `owner` are set only at creation. `commits`, `refs`, `headCommits`,
+`abandon` to keep them. A create needs `projects`, though the CRD does not refuse an object
+without it. `version`, `projects` and `owner` are set only at creation. `commits`, `refs`, `headCommits`,
 `projects` and `owner` are not compared with what Sentry holds, so a change made there to
 them is not put back. Write `dateReleased` as Sentry answers it (UTC, ending in `Z`). A
 version containing `/` is sent escaped; whether Sentry accepts one was not checked.
@@ -47,13 +47,13 @@ version containing `/` is sent escaped; whether Sentry accepts one was not check
 never creates one, and deleting the object leaves it as it is. `name` and `scopes` are
 required. The update is a PUT, and whether it resets a field you leave out was not
 checked, so set every field you care about. The client secret is not copied to status or
-to a Secret. `webhookHeaders` is masked when read, so a change made to it in Sentry is not
-put back, and `secretRefs` cannot fill it (it is a list): its values sit in the object in
-plain text. `features`, `schema` and `isInternal` are not compared either.
+to a Secret. `webhookHeaders` is not a field here: header values can be credentials, and
+`secretRefs` cannot fill a list. Set them in Sentry, and check they are still there after
+the first change. `features`, `schema` and `isInternal` are sent when the spec changes and
+not compared.
 
 `DiscoverSavedQuery`: the update is a PUT, so set every field you want the query to keep.
 `groupby`, `limit` and `rollup` are not compared with what Sentry holds.
-`status.atProvider` includes the details Sentry returns about the query's creator.
 
 Sentry answers an `OrganizationAuthToken`'s token only when it creates it, so set
 `writeSecretRef.name` or the token is lost. The token cannot be changed, only deleted.

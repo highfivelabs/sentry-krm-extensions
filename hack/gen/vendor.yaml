@@ -90,11 +90,14 @@ overrides:
   idFrom:
     /organizations/{organization_id_or_slug}/releases/{version}/: version
     /organizations/{organization_id_or_slug}/monitors/{monitor_id_or_slug}/: slug
-  # A cron monitor takes its project's slug and reads back the project object.
   # The client secret reads back masked: copying it to a Secret would put the
   # mask over a real value.
   secretOutputs:
     /sentry-apps/{sentry_app_id_or_slug}/: []
+  # Header values can be credentials, and secretRefs cannot fill a list.
+  leaveOut:
+    /sentry-apps/{sentry_app_id_or_slug}/: [webhookHeaders]
+  # A cron monitor takes its project's slug and reads back the project object.
   compare:
     /organizations/{organization_id_or_slug}/monitors/{monitor_id_or_slug}/: {project: slugObject}
   # A detector sends flat dataSources (query_type, dataset, ...) and reads back
@@ -103,7 +106,10 @@ overrides:
     /organizations/{organization_id_or_slug}/detectors/{detector_id}/:
     - dataSources
     # limit is written as a number and described as read back as a string.
+    # createdBy is only read: the creator's email address and account details,
+    # kept out of status.
     /organizations/{organization_id_or_slug}/discover/saved/{query_id}/:
+    - createdBy
     - limit
     # projects is read back as objects, owner as an object; commits, refs and
     # headCommits are not read back.
