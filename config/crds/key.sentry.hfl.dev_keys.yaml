@@ -55,11 +55,9 @@ spec:
                 type: string
                 description: Fills {project_id_or_slug} in /projects/{organization_id_or_slug}/{project_id_or_slug}/keys/{key_id}/.
               name:
-                description: The optional name of the key. If not provided it will be automatically generated.
                 nullable: true
                 type: string
               rateLimit:
-                description: "Applies a rate limit to cap the number of errors accepted during a given time window. To\ndisable entirely set `rateLimit` to null.\n```json\n{\n    \"rateLimit\": {\n        \"window\": 7200, // time in seconds\n        \"count\": 1000 // error cap\n    }\n}\n```"
                 type: object
                 properties:
                   count:
@@ -69,13 +67,6 @@ spec:
                     nullable: true
                     type: integer
               useCase:
-                description: '* `user`
-
-                  * `profiling`
-
-                  * `tempest`
-
-                  * `demo`'
                 type: string
                 enum:
                 - user

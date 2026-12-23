@@ -52,28 +52,22 @@ spec:
                 type: string
                 description: Fills {organization_id_or_slug} in /organizations/{organization_id_or_slug}/workflows/{workflow_id}/.
               name:
-                description: The name of the alert
                 type: string
               id:
-                description: The ID of the existing alert
                 type: string
               enabled:
-                description: Whether the alert is enabled or disabled
                 type: boolean
               detectorIds:
                 type: array
                 items:
                   type: string
               config:
-                description: "\n        Typically the frequency at which the alert will fire, in minutes.\n\n        - `0`: 0 minutes\n        - `5`: 5 minutes\n        - `10`: 10 minutes\n        - `30`: 30 minutes\n        - `60`: 1 hour\n        - `180`: 3 hours\n        - `720`: 12 hours\n        - `1440`: 24 hours\n\n        ```json\n            {\n                \"frequency\": 60\n            }\n        ```\n        "
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               environment:
-                description: The name of the environment for the alert to evaluate in
                 nullable: true
                 type: string
               triggers:
-                description: "The conditions on which the alert will trigger. See available options below.\n        ```json\n        {\n            \"triggers\": {\n                \"organizationId\": \"1\",\n                \"logicType\": \"any-short\",\n                \"conditions\": [\n                    {\n                        \"type\": \"first_seen_event\",\n                        \"comparison\": true,\n                        \"conditionResult"
                 type: object
                 properties:
                   id:
@@ -110,25 +104,13 @@ spec:
                 required:
                 - logicType
               actionFilters:
-                description: "The filters to run before the action will fire and the action(s) to fire.\n\n        `logicType` can be one of `any-short`, `all`, or `none`.\n\n        Below is a basic example. See below for all other options.\n\n        ```json\n            \"actionFilters\": [\n                {\n                    \"logicType\": \"any\",\n                    \"conditions\": [\n                        {\n                        "
                 type: array
                 items:
-                  description: 'Allows parameters to be defined in snake case, but passed as camel case.
-
-
-                    Errors are output in camel case.'
                   type: object
                   properties:
                     id:
                       type: integer
                     logicType:
-                      description: '* `any`
-
-                        * `any-short`
-
-                        * `all`
-
-                        * `none`'
                       type: string
                       enum:
                       - any
@@ -197,26 +179,21 @@ spec:
                             - vsts
                             - webhook
                           data:
-                            description: Schema for Discord action data blob
                             type: object
                             properties:
                               tags:
-                                description: Tags to add to the message
                                 type: string
                               fallthroughType:
-                                description: The fallthrough type for issue owners email notifications
                                 type: string
                                 enum:
                                 - AllMembers
                                 - ActiveMembers
                                 - NoOne
                               dynamicFormFields:
-                                description: Dynamic form fields from customer configuration
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               additionalFields:
-                                description: Additional fields that aren't part of standard fields
                                 type: object
                                 properties:
                                   repo:
@@ -228,7 +205,6 @@ spec:
                                 required:
                                 - repo
                               priority:
-                                description: The priority of the opsgenie action
                                 type: string
                                 enum:
                                 - P1
@@ -246,10 +222,8 @@ spec:
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
                               notes:
-                                description: Notes to add to the message
                                 type: string
                           config:
-                            description: The configuration schema for a Discord Action
                             type: object
                             properties:
                               targetIdentifier:
@@ -271,7 +245,6 @@ spec:
                   - actions
                   - logicType
               owner:
-                description: "\n            The ID user or team who owns the monitor or alert prefaced by the string 'user' or 'team'.\n\n            **User**\n            ```json\n                \"user:123456\"\n            ```\n\n            **Team**\n            ```json\n                \"team:456789\"\n            ```\n        "
                 nullable: true
                 type: string
               connectionRef:
