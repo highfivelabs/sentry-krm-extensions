@@ -21,14 +21,17 @@ import sys
 
 import yaml
 
+# The runtime's generator: share SECRET_ENDS so secret-output detection cannot drift
+# (RUNTIME, as hack/gen/generate.sh and hack/handwritten/merge.py find it).
+sys.path.insert(0, os.path.join(os.environ.get("RUNTIME") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "krm-rest-runtime"), "gen"))
+import krmgen  # noqa: E402
+
 PROSE = ("description", "summary", "title", "example", "examples")
-# krm-rest-runtime krmgen.py's SECRET_ENDS: how it names a secret output.
-SECRET_ENDS = ("secret", "password", "token", "privatekey", "apikey", "accesskey", "secretkey", "signingkey", "sharedkey")
 
 
 def secret(name):
     n = name.lower().replace("_", "").replace("-", "")
-    return n.endswith(SECRET_ENDS) and not n.startswith(("masked", "redacted", "hashed"))
+    return n.endswith(krmgen.SECRET_ENDS) and not n.startswith(("masked", "redacted", "hashed"))
 
 
 def facts(s):
@@ -53,20 +56,24 @@ def body(op, code=None):
 
 def main():
     src, out = sys.argv[1], sys.argv[2]
-    cfg = yaml.safe_load(open(src))
+    with open(src) as f:
+        cfg = yaml.safe_load(f)
     paths = {}
     for spec in cfg["specs"]:
-        paths.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(src)), spec["file"])))["paths"])
+        with open(os.path.join(os.path.dirname(os.path.abspath(src)), spec["file"])) as f:
+            paths.update(json.load(f)["paths"])
     extra = cfg["overrides"].setdefault("extraFields", {})
-    for item in cfg.pop("updateFields"):
+    for item in cfg.pop("updateFields", None) or []:
         # Made on the item's collection, unless overrides.creates names another.
         coll = item.rstrip("/").rsplit("/", 1)[0] + "/"
-        create = body(paths[cfg["overrides"]["creates"].get(item, coll)]["post"])
+        create = body(paths[cfg["overrides"].get("creates", {}).get(item, coll)]["post"])
         read = body(paths[item]["get"], "200")
         add = {name: facts(s) for name, s in body(paths[item]["put"]).items() if name in read and name not in create and not secret(name)}
         if not add:
             sys.exit(f"updateFields: {item} adds nothing")
-        extra.setdefault(item, {}).update(add)
+        target = extra.setdefault(item, {})
+        for name, schema in add.items():
+            target.setdefault(name, schema)
     with open(out, "w") as f:
         yaml.safe_dump(cfg, f, sort_keys=False, width=1000)
 
